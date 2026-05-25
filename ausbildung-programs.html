@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ausbildung Programs in Germany — Career360 Academy</title>
+  <meta name="description" content="Browse all 12 government-accredited Ausbildung vocational training programs in Germany. Earn while you learn — full visa support included." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+    :root {
+      --amber:      #FFB000;
+      --amber-deep: #E89A00;
+      --amber-soft: #FFF4D9;
+      --navy:       #0F172A;
+      --navy-soft:  #1E293B;
+      --navy-mid:   #475569;
+      --charcoal:   #171717;
+      --white:      #FFFFFF;
+      --grey-50:    #F8FAFC;
+      --grey-100:   #F1F5F9;
+      --grey-200:   #E2E8F0;
+      --grey-400:   #94A3B8;
+      --f-head: 'Plus Jakarta Sans', sans-serif;
+      --f-body: 'Inter', sans-serif;
+    }
+    body { font-family: var(--f-body); color: var(--navy); background: var(--white); overflow-x: hidden; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ── GERMANY STRIPE ── */
+    .de-stripe { height: 3px; background: linear-gradient(90deg, #0B0B0B 33.3%, #D32F2F 33.3% 66.6%, #FFB000 66.6%); }
+
+    /* ── NAVBAR ── */
+    .nav { position: sticky; top: 0; z-index: 100; background: var(--white); border-bottom: 1px solid var(--grey-200); }
+    .nav-inner { max-width: 1240px; margin: 0 auto; padding: 0 40px; height: 64px; display: flex; align-items: center; gap: 32px; }
+    .nav-logo { display: flex; align-items: center; gap: 10px; margin-right: auto; }
+    .logo-icon { width: 36px; height: 36px; background: var(--amber); border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+    .logo-text { font-family: var(--f-head); font-size: 14px; font-weight: 800; color: var(--navy); line-height: 1.1; }
+    .logo-sub  { font-size: 9px; font-weight: 500; color: var(--navy-mid); letter-spacing: .06em; text-transform: uppercase; }
+    .nav-back { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--navy-mid); transition: color .2s; }
+    .nav-back svg { transition: transform .2s; }
+    .nav-back:hover { color: var(--navy); }
+    .nav-back:hover svg { transform: translateX(-3px); }
+    .btn-apply-nav { background: var(--amber); color: var(--charcoal); font-family: var(--f-head); font-size: 13px; font-weight: 700; padding: 9px 22px; border-radius: 10px; transition: background .2s; }
+    .btn-apply-nav:hover { background: var(--amber-deep); }
+
+    /* ── HERO ── */
+    .hero { background: var(--navy); padding: 72px 0 80px; position: relative; overflow: hidden; }
+    .hero::before {
+      content: ''; position: absolute; right: -120px; top: -120px;
+      width: 500px; height: 500px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,176,0,.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: ''; position: absolute; left: -80px; bottom: -80px;
+      width: 360px; height: 360px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,176,0,.05) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-inner { max-width: 1240px; margin: 0 auto; padding: 0 40px; position: relative; z-index: 1; }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,176,0,.12); border: 1px solid rgba(255,176,0,.28);
+      color: var(--amber); border-radius: 100px; padding: 5px 16px;
+      font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+    .hero-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--amber); }
+    .hero h1 { font-family: var(--f-head); font-size: 56px; font-weight: 800; color: var(--white); line-height: 1.08; margin-bottom: 18px; }
+    .hero h1 em { color: var(--amber); font-style: normal; }
+    .hero-sub { font-size: 18px; color: rgba(255,255,255,.6); max-width: 580px; line-height: 1.65; margin-bottom: 44px; }
+
+    /* Search bar */
+    .search-wrap { position: relative; max-width: 560px; margin-bottom: 52px; }
+    .search-icon { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); pointer-events: none; }
+    .search-input {
+      width: 100%; padding: 16px 56px 16px 52px;
+      border-radius: 14px; border: 1.5px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.07); color: var(--white);
+      font-family: var(--f-body); font-size: 15px; outline: none;
+      transition: border-color .25s, background .25s;
+    }
+    .search-input::placeholder { color: rgba(255,255,255,.35); }
+    .search-input:focus { border-color: var(--amber); background: rgba(255,255,255,.1); }
+    .search-clear {
+      position: absolute; right: 18px; top: 50%; transform: translateY(-50%);
+      background: none; border: none; cursor: pointer; color: rgba(255,255,255,.4);
+      display: none; transition: color .2s;
+    }
+    .search-clear:hover { color: rgba(255,255,255,.8); }
+    .search-input:not(:placeholder-shown) ~ .search-clear { display: block; }
+
+    /* Stats row */
+    .hero-stats { display: flex; align-items: center; gap: 0; }
+    .hero-stat { padding: 0 40px; }
+    .hero-stat:first-child { padding-left: 0; }
+    .hero-stat-num { font-family: var(--f-head); font-size: 32px; font-weight: 800; color: var(--amber); display: block; line-height: 1; }
+    .hero-stat-label { font-size: 12px; color: rgba(255,255,255,.45); margin-top: 6px; }
+    .hero-stat-divider { width: 1px; height: 44px; background: rgba(255,255,255,.12); flex-shrink: 0; }
+
+    /* ── FILTER BAR ── */
+    .filter-section { position: sticky; top: 64px; z-index: 90; background: var(--white); border-bottom: 1px solid var(--grey-200); }
+    .filter-inner {
+      max-width: 1240px; margin: 0 auto; padding: 0 40px;
+      display: flex; align-items: center; gap: 8px; height: 60px;
+      overflow-x: auto; -webkit-overflow-scrolling: touch;
+    }
+    .filter-inner::-webkit-scrollbar { display: none; }
+    .filter-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 16px; border-radius: 100px;
+      border: 1.5px solid var(--grey-200); background: var(--white);
+      font-family: var(--f-body); font-size: 13px; font-weight: 600;
+      color: var(--navy-mid); cursor: pointer; white-space: nowrap;
+      transition: all .2s;
+    }
+    .filter-pill:hover { border-color: var(--amber); color: var(--navy); }
+    .filter-pill.active { background: var(--amber); border-color: var(--amber); color: var(--charcoal); }
+    .filter-count {
+      background: rgba(0,0,0,.1); border-radius: 100px;
+      padding: 1px 7px; font-size: 11px; font-weight: 700;
+    }
+    .filter-pill.active .filter-count { background: rgba(0,0,0,.18); }
+
+    /* ── PROGRAMS SECTION — exact reference design ── */
+    .programs-section {
+      padding: 72px 0 100px;
+      background: var(--white);
+    }
+    .programs-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    /* Centered section heading — matches reference typography */
+    .section-heading {
+      text-align: center;
+      font-family: var(--f-head);
+      font-size: 38px;
+      font-weight: 500;
+      color: var(--navy);
+      letter-spacing: -.01em;
+      margin-bottom: 40px;
+    }
+
+    /* Single bordered list container */
+    .acc-container {
+      border: 1px solid var(--grey-200);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--white);
+    }
+
+    /* Each row */
+    .acc-item {
+      border-bottom: 1px solid var(--grey-200);
+    }
+    .acc-item:last-child { border-bottom: none; }
+
+    /* Row trigger — just name + chevron, nothing else */
+    .acc-header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 19px 24px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      transition: background .15s;
+      gap: 16px;
+    }
+    .acc-header:hover { background: var(--grey-50); }
+    .acc-item.open > .acc-header { background: var(--grey-50); }
+
+    .acc-prog-name {
+      font-family: var(--f-head);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--navy);
+      line-height: 1.4;
+    }
+
+    .acc-chevron {
+      color: var(--grey-400);
+      flex-shrink: 0;
+      transition: transform .25s ease, color .2s;
+    }
+    .acc-item.open .acc-chevron {
+      transform: rotate(180deg);
+      color: var(--amber);
+    }
+
+    /* Collapsible panel */
+    .acc-panel {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .32s ease;
+    }
+    .acc-item.open .acc-panel { max-height: 460px; }
+
+    /* Expanded content */
+    .acc-body {
+      padding: 20px 24px 26px;
+      border-top: 1px solid var(--grey-100);
+      background: var(--grey-50);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .acc-german {
+      font-size: 12px;
+      font-style: italic;
+      color: var(--navy-mid);
+      margin-bottom: 14px;
+    }
+
+    .acc-meta-inline {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .acc-meta-pill {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+    .acc-meta-pill span { color: var(--navy-mid); font-weight: 400; }
+
+    .acc-tags {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .acc-tag {
+      padding: 4px 12px;
+      border-radius: 100px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--white);
+      color: var(--navy-mid);
+      border: 1px solid var(--grey-200);
+    }
+    .acc-tag.sector {
+      background: var(--amber-soft);
+      color: #92400E;
+      border-color: rgba(255,176,0,.3);
+    }
+    .acc-tag.demand {
+      background: #DCFCE7;
+      color: #166534;
+      border-color: #BBF7D0;
+    }
+
+    .seats-indicator {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--navy-mid);
+      margin-top: 12px;
+    }
+    .seats-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #22C55E; flex-shrink: 0;
+      animation: pulse-green 2s infinite;
+    }
+    .seats-dot.low { background: #F59E0B; animation: pulse-amber 2s infinite; }
+    @keyframes pulse-green { 0%,100% { box-shadow: 0 0 0 0 rgba(34,197,94,.4); } 50% { box-shadow: 0 0 0 4px rgba(34,197,94,0); } }
+    @keyframes pulse-amber { 0%,100% { box-shadow: 0 0 0 0 rgba(245,158,11,.4); } 50% { box-shadow: 0 0 0 4px rgba(245,158,11,0); } }
+
+    .btn-explore {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--amber);
+      color: var(--charcoal);
+      font-family: var(--f-head);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 11px 20px;
+      border-radius: 10px;
+      white-space: nowrap;
+      transition: background .2s;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .btn-explore:hover { background: var(--amber-deep); }
+    .btn-explore svg { transition: transform .2s; }
+    .btn-explore:hover svg { transform: translateX(3px); }
+
+    /* No results */
+    .no-results { text-align: center; padding: 60px 20px; display: none; }
+    .no-results-icon { font-size: 40px; margin-bottom: 14px; }
+    .no-results h3 { font-family: var(--f-head); font-size: 20px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+    .no-results p { color: var(--navy-mid); font-size: 14px; }
+    .no-results.visible { display: block; }
+
+    /* ── BOTTOM CTA ── */
+    .cta-section { background: var(--white); padding: 80px 0; border-top: 1px solid var(--grey-200); }
+    .cta-inner { max-width: 1240px; margin: 0 auto; padding: 0 40px; }
+    .cta-card {
+      background: linear-gradient(135deg, var(--navy) 0%, #1E293B 100%);
+      border-radius: 24px; padding: 60px 64px;
+      display: flex; align-items: center; justify-content: space-between; gap: 48px;
+      position: relative; overflow: hidden;
+    }
+    .cta-card::after {
+      content: '🇩🇪'; font-size: 180px; position: absolute; right: 64px; top: 50%;
+      transform: translateY(-50%); opacity: .06; pointer-events: none; line-height: 1;
+    }
+    .cta-left { position: relative; z-index: 1; }
+    .cta-eyebrow { font-size: 11px; font-weight: 700; color: var(--amber); letter-spacing: .1em; text-transform: uppercase; margin-bottom: 14px; }
+    .cta-card h2 { font-family: var(--f-head); font-size: 38px; font-weight: 800; color: var(--white); line-height: 1.15; margin-bottom: 14px; }
+    .cta-card h2 em { color: var(--amber); font-style: normal; }
+    .cta-card p { color: rgba(255,255,255,.55); font-size: 16px; line-height: 1.6; max-width: 420px; }
+    .cta-actions { display: flex; gap: 14px; flex-shrink: 0; position: relative; z-index: 1; }
+    .btn-amber-lg {
+      background: var(--amber); color: var(--charcoal);
+      font-family: var(--f-head); font-size: 15px; font-weight: 700;
+      padding: 15px 34px; border-radius: 12px; transition: background .2s; white-space: nowrap;
+    }
+    .btn-amber-lg:hover { background: var(--amber-deep); }
+    .btn-outline-wh {
+      border: 2px solid rgba(255,255,255,.3); color: var(--white);
+      font-family: var(--f-head); font-size: 15px; font-weight: 700;
+      padding: 15px 34px; border-radius: 12px; transition: all .2s; white-space: nowrap;
+    }
+    .btn-outline-wh:hover { border-color: var(--white); background: rgba(255,255,255,.08); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero h1 { font-size: 40px; }
+      .section-heading { font-size: 30px; }
+      .cta-card { flex-direction: column; text-align: center; padding: 48px 32px; }
+      .cta-card::after { display: none; }
+      .cta-card p { max-width: 100%; }
+      .cta-actions { flex-wrap: wrap; justify-content: center; }
+    }
+    @media (max-width: 600px) {
+      .nav-inner { padding: 0 20px; gap: 20px; }
+      .hero-inner, .filter-inner, .programs-inner, .cta-inner { padding: 0 20px; }
+      .hero h1 { font-size: 30px; }
+      .hero-stats { flex-wrap: wrap; gap: 24px; }
+      .hero-stat-divider { display: none; }
+      .hero-stat { padding: 0; }
+      .section-heading { font-size: 26px; margin-bottom: 28px; }
+      .acc-header { padding: 16px 18px; }
+      .acc-prog-name { font-size: 14px; }
+      .acc-body { padding: 16px 18px 20px; grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="de-stripe"></div>
+
+<!-- ── NAVBAR ── -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-icon">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <path d="M10 2L3 7v11h5v-6h4v6h5V7L10 2z" fill="#171717"/>
+        </svg>
+      </div>
+      <div>
+        <div class="logo-text">Career360</div>
+        <div class="logo-sub">Academy</div>
+      </div>
+    </a>
+
+    <a href="index.html" class="nav-back">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      Back to Home
+    </a>
+
+    <a href="index.html#contact" class="btn-apply-nav">Apply Now</a>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">
+      <span class="hero-dot"></span>
+      Career Opportunities · Germany
+    </div>
+
+    <h1>Find Your <em>Ausbildung</em><br>Program in Germany</h1>
+    <p class="hero-sub">12 government-accredited vocational training programs. Earn a monthly stipend while building a certified career in Europe's largest economy.</p>
+
+    <div class="search-wrap">
+      <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+      </svg>
+      <input
+        type="text"
+        class="search-input"
+        id="searchInput"
+        placeholder="Search — nursing, IT, chef, mechatronics…"
+        oninput="filterPrograms()"
+        autocomplete="off"
+      />
+      <button class="search-clear" onclick="clearSearch()" aria-label="Clear search">✕</button>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="hero-stat-num">12</span>
+        <div class="hero-stat-label">Programs Available</div>
+      </div>
+      <div class="hero-stat-divider"></div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">3 Yrs</span>
+        <div class="hero-stat-label">Average Duration</div>
+      </div>
+      <div class="hero-stat-divider"></div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">€1,000</span>
+        <div class="hero-stat-label">Avg Monthly Stipend</div>
+      </div>
+      <div class="hero-stat-divider"></div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">100%</span>
+        <div class="hero-stat-label">Visa Support Included</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FILTER BAR ── -->
+<div class="filter-section">
+  <div class="filter-inner">
+    <button class="filter-pill active" onclick="setFilter('all', this)">
+      All Programs <span class="filter-count">12</span>
+    </button>
+    <button class="filter-pill" onclick="setFilter('healthcare', this)">
+      🏥 Healthcare <span class="filter-count">3</span>
+    </button>
+    <button class="filter-pill" onclick="setFilter('technology', this)">
+      💻 Technology <span class="filter-count">2</span>
+    </button>
+    <button class="filter-pill" onclick="setFilter('engineering', this)">
+      ⚙️ Engineering <span class="filter-count">3</span>
+    </button>
+    <button class="filter-pill" onclick="setFilter('hospitality', this)">
+      🏨 Hospitality <span class="filter-count">2</span>
+    </button>
+    <button class="filter-pill" onclick="setFilter('logistics', this)">
+      📦 Logistics <span class="filter-count">1</span>
+    </button>
+    <button class="filter-pill" onclick="setFilter('business', this)">
+      📊 Business <span class="filter-count">1</span>
+    </button>
+  </div>
+</div>
+
+<!-- ── PROGRAMS LIST ── -->
+<section class="programs-section">
+  <div class="programs-inner">
+    <h2 class="section-heading">Career Opportunities</h2>
+
+    <div id="progList"></div>
+
+    <div class="no-results" id="noResults">
+      <div class="no-results-icon">🔍</div>
+      <h3>No programs found</h3>
+      <p>Try a different keyword or category filter.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── BOTTOM CTA ── -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <div class="cta-card">
+      <div class="cta-left">
+        <div class="cta-eyebrow">Free Counselling · No Obligation</div>
+        <h2>Not sure which program<br>is right for <em>you?</em></h2>
+        <p>Our Ausbildung advisors help you match your background, German level, and career goals to the right vocational program — completely free.</p>
+      </div>
+      <div class="cta-actions">
+        <a href="index.html#contact" class="btn-amber-lg">Get Free Counselling</a>
+        <a href="index.html" class="btn-outline-wh">Back to Home</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+const programs = [
+  {
+    key: 'nurse',
+    name: 'Healthcare Nursing',
+    german: 'Pflegeausbildung (Generalistische Ausbildung)',
+    sector: 'Healthcare',
+    duration: '3 Years',
+    salary: '€800 – €1,100',
+    skills: ['Patient Care', 'German B1+', 'Clinical Skills'],
+    demand: true,
+    seats: 12,
+  },
+  {
+    key: 'it',
+    name: 'IT Specialist',
+    german: 'Fachinformatiker/in – Anwendungsentwicklung',
+    sector: 'Technology',
+    duration: '3 Years',
+    salary: '€700 – €1,000',
+    skills: ['Programming', 'Software Dev', 'Problem Solving'],
+    demand: true,
+    seats: 8,
+  },
+  {
+    key: 'mechatronics',
+    name: 'Mechatronics Technician',
+    german: 'Mechatroniker/in',
+    sector: 'Engineering',
+    duration: '3.5 Years',
+    salary: '€750 – €1,100',
+    skills: ['Electronics', 'Mechanical Systems', 'PLC Programming'],
+    demand: true,
+    seats: 8,
+  },
+  {
+    key: 'electrician',
+    name: 'Electrician',
+    german: 'Elektroniker/in für Energie- und Gebäudetechnik',
+    sector: 'Engineering',
+    duration: '3.5 Years',
+    salary: '€800 – €1,100',
+    skills: ['Electrical Systems', 'Safety Standards', 'Technical Drawing'],
+    demand: true,
+    seats: 9,
+  },
+  {
+    key: 'hotel',
+    name: 'Hotel Management',
+    german: 'Hotelfachmann/-frau',
+    sector: 'Hospitality',
+    duration: '3 Years',
+    salary: '€650 – €900',
+    skills: ['Guest Relations', 'German B1+', 'Front Office Ops'],
+    demand: false,
+    seats: 6,
+  },
+  {
+    key: 'logistics',
+    name: 'Logistics Specialist',
+    german: 'Fachkraft für Lagerlogistik',
+    sector: 'Logistics',
+    duration: '3 Years',
+    salary: '€750 – €1,000',
+    skills: ['Warehouse Ops', 'ERP Systems', 'Forklift License'],
+    demand: false,
+    seats: 10,
+  },
+  {
+    key: 'fachinformatiker',
+    name: 'System Integration Specialist',
+    german: 'Fachinformatiker/in – Systemintegration',
+    sector: 'Technology',
+    duration: '3 Years',
+    salary: '€700 – €1,000',
+    skills: ['Linux/Windows', 'Networking', 'Cloud Infrastructure'],
+    demand: false,
+    seats: 6,
+  },
+  {
+    key: 'dental',
+    name: 'Dental Assistant',
+    german: 'Zahnmedizinische/r Fachangestellte/r (ZFA)',
+    sector: 'Healthcare',
+    duration: '3 Years',
+    salary: '€600 – €850',
+    skills: ['Dental Procedures', 'Patient Care', 'German B1+'],
+    demand: false,
+    seats: 5,
+  },
+  {
+    key: 'business',
+    name: 'Business Administrator',
+    german: 'Kaufmann/-frau für Büromanagement',
+    sector: 'Business',
+    duration: '3 Years',
+    salary: '€650 – €900',
+    skills: ['Office Management', 'Accounting', 'MS Office Suite'],
+    demand: false,
+    seats: 7,
+  },
+  {
+    key: 'automotive',
+    name: 'Automotive Mechatronics',
+    german: 'Kfz-Mechatroniker/in',
+    sector: 'Engineering',
+    duration: '3.5 Years',
+    salary: '€700 – €1,050',
+    skills: ['Vehicle Systems', 'Diagnostics', 'Mechanical Repair'],
+    demand: false,
+    seats: 8,
+  },
+  {
+    key: 'chef',
+    name: 'Chef / Koch',
+    german: 'Koch/Köchin',
+    sector: 'Hospitality',
+    duration: '3 Years',
+    salary: '€600 – €900',
+    skills: ['Culinary Arts', 'Kitchen Operations', 'Food Safety & Hygiene'],
+    demand: false,
+    seats: 6,
+  },
+  {
+    key: 'physio',
+    name: 'Physiotherapy Assistant',
+    german: 'Physiotherapeut/in',
+    sector: 'Healthcare',
+    duration: '3 Years',
+    salary: '€700 – €950',
+    skills: ['Patient Rehabilitation', 'Exercise Therapy', 'German B1+'],
+    demand: false,
+    seats: 4,
+  },
+];
+
+let activeFilter = 'all';
+
+function buildItem(p) {
+  const seatsLow = p.seats <= 5;
+  return `
+    <div class="acc-item" data-sector="${p.sector.toLowerCase()}" data-key="${p.key}">
+      <button class="acc-header" onclick="toggleAcc(this)">
+        <span class="acc-prog-name">${p.name}</span>
+        <svg class="acc-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"/>
+        </svg>
+      </button>
+      <div class="acc-panel">
+        <div class="acc-body">
+          <div>
+            <div class="acc-german">${p.german}</div>
+            <div class="acc-meta-inline">
+              <div class="acc-meta-pill">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                ${p.duration}
+              </div>
+              <div class="acc-meta-pill">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                ${p.salary} <span>/mo stipend</span>
+              </div>
+            </div>
+            <div class="acc-tags">
+              <span class="acc-tag sector">${p.sector}</span>
+              ${p.demand ? '<span class="acc-tag demand">High Demand</span>' : ''}
+              ${p.skills.map(s => `<span class="acc-tag">${s}</span>`).join('')}
+            </div>
+            <div class="seats-indicator">
+              <span class="seats-dot${seatsLow ? ' low' : ''}"></span>
+              ${p.seats} seat${p.seats !== 1 ? 's' : ''} available
+            </div>
+          </div>
+          <a href="ausbildung-detail.html?program=${p.key}" class="btn-explore">
+            Explore
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function toggleAcc(btn) {
+  btn.closest('.acc-item').classList.toggle('open');
+}
+
+function render(list) {
+  const container = document.getElementById('progList');
+  const noResults = document.getElementById('noResults');
+
+  if (list.length === 0) {
+    container.innerHTML = '';
+    noResults.classList.add('visible');
+  } else {
+    container.innerHTML = `<div class="acc-container">${list.map(buildItem).join('')}</div>`;
+    noResults.classList.remove('visible');
+  }
+}
+
+function setFilter(sector, el) {
+  activeFilter = sector;
+  document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  filterPrograms();
+}
+
+function filterPrograms() {
+  const q = document.getElementById('searchInput').value.toLowerCase().trim();
+  const filtered = programs.filter(p => {
+    const sectorOk = activeFilter === 'all' || p.sector.toLowerCase() === activeFilter;
+    const searchOk = !q ||
+      p.name.toLowerCase().includes(q) ||
+      p.german.toLowerCase().includes(q) ||
+      p.skills.some(s => s.toLowerCase().includes(q)) ||
+      p.sector.toLowerCase().includes(q);
+    return sectorOk && searchOk;
+  });
+  render(filtered);
+}
+
+function clearSearch() {
+  document.getElementById('searchInput').value = '';
+  filterPrograms();
+}
+
+render(programs);
+</script>
+</body>
+</html>

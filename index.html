@@ -1,0 +1,2380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Career360 Academy — Ausbildung Program | Build Your Career in Germany</title>
+  <meta name="description" content="Expert-led German Training, Ausbildung guidance, Healthcare career support, and Study Abroad — all under one roof. Your journey to Germany starts here." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+  /* ═══════════════════════ TOKENS ═══════════════════════ */
+  :root {
+    --amber:       #FFB000;
+    --amber-deep:  #E89A00;
+    --amber-hover: #FFC233;
+    --amber-soft:  #FFF4D9;
+    --navy:        #0F172A;
+    --navy-deep:   #111827;
+    --navy-soft:   #1E293B;
+    --navy-mid:    #475569;
+    --navy-light:  #94A3B8;
+    --navy-border: #E2E8F0;
+    --black:       #0B0B0B;
+    --charcoal:    #171717;
+    --red:         #D32F2F;
+    --white:       #FFFFFF;
+    --grey-50:     #F8FAFC;
+    --grey-100:    #F1F5F9;
+    --grey-200:    #E2E8F0;
+    --f-head:      'Plus Jakarta Sans', sans-serif;
+    --f-body:      'Inter', sans-serif;
+    --r-sm: 6px; --r-md: 12px; --r-lg: 18px; --r-xl: 24px;
+    --shadow-card:  0 1px 3px rgba(15,23,42,.06), 0 4px 16px rgba(15,23,42,.08);
+    --shadow-float: 0 8px 40px rgba(15,23,42,.14);
+    --shadow-amber: 0 4px 20px rgba(255,176,0,.30);
+  }
+
+  /* ═══════════════════════ RESET ═══════════════════════ */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+  body { font-family: var(--f-body); color: var(--navy); background: var(--white); overflow-x: hidden; }
+  img  { display: block; max-width: 100%; }
+  a    { text-decoration: none; color: inherit; }
+  ul   { list-style: none; }
+
+  /* ═══════════════════════ LAYOUT UTILS ═══════════════════════ */
+  .container { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+  .section-pad { padding: 88px 0; }
+
+  /* ═══════════════════════ BUTTONS ═══════════════════════ */
+  .btn-amber {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--amber); color: var(--charcoal);
+    font-family: var(--f-head); font-size: 14px; font-weight: 700;
+    padding: 11px 24px; border-radius: var(--r-md); border: none; cursor: pointer;
+    box-shadow: var(--shadow-amber);
+    transition: background .2s, transform .15s, box-shadow .2s;
+    letter-spacing: -.01em; white-space: nowrap;
+  }
+  .btn-amber:hover { background: var(--amber-hover); transform: translateY(-1px); box-shadow: 0 6px 28px rgba(255,176,0,.38); }
+  .btn-amber:active { transform: translateY(0); }
+
+  .btn-outline-navy {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent; color: var(--navy);
+    font-family: var(--f-head); font-size: 14px; font-weight: 600;
+    padding: 10px 22px; border-radius: var(--r-md);
+    border: 1.5px solid var(--navy); cursor: pointer;
+    transition: background .2s, color .2s;
+  }
+  .btn-outline-navy:hover { background: var(--navy); color: var(--white); }
+
+  .btn-outline-white {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent; color: var(--white);
+    font-family: var(--f-head); font-size: 14px; font-weight: 600;
+    padding: 10px 22px; border-radius: var(--r-md);
+    border: 1.5px solid rgba(255,255,255,0.55); cursor: pointer;
+    transition: background .2s, border-color .2s;
+  }
+  .btn-outline-white:hover { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.80); }
+
+  .btn-ghost-nav {
+    font-size: 13px; font-weight: 500; color: var(--navy-soft);
+    padding: 7px 14px; border-radius: var(--r-sm);
+    border: 1px solid transparent;
+    transition: background .15s, border-color .15s;
+  }
+  .btn-ghost-nav:hover { background: var(--grey-100); border-color: var(--grey-200); }
+
+  /* ═══════════════════════ GERMANY STRIPE ═══════════════════════ */
+  .de-stripe {
+    width: 100%; height: 3px;
+    background: linear-gradient(90deg, #0B0B0B 33.3%, #D32F2F 33.3% 66.6%, #FFB000 66.6%);
+  }
+
+  /* ══════════════════════════════════════════════════════
+     NAVBAR  — IBM style: compact, borderless, structured
+  ══════════════════════════════════════════════════════ */
+  .navbar {
+    position: sticky; top: 0; z-index: 1000;
+    background: var(--white);
+    border-bottom: 1px solid var(--grey-200);
+    transition: box-shadow .25s;
+  }
+  .navbar.scrolled { box-shadow: 0 2px 16px rgba(15,23,42,.08); }
+
+
+  /* Main nav */
+  .nav-main-inner {
+    display: flex; align-items: center;
+    height: 56px; gap: 0;
+  }
+
+  /* Logo */
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    padding-right: 28px; border-right: 1px solid var(--grey-200);
+    flex-shrink: 0; height: 100%;
+  }
+  .logo-mark {
+    width: 34px; height: 34px; border-radius: 9px;
+    background: var(--amber); flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: var(--shadow-amber);
+  }
+  .logo-mark svg { width: 18px; height: 18px; }
+  .logo-text { line-height: 1; }
+  .logo-name { font-family: var(--f-head); font-size: 14px; font-weight: 800; color: var(--navy); letter-spacing: -.02em; }
+  .logo-sub  { font-size: 9.5px; font-weight: 500; color: var(--navy-mid); text-transform: uppercase; letter-spacing: .07em; margin-top: 1px; }
+
+  /* Nav items */
+  .nav-items { display: flex; align-items: center; flex: 1; height: 100%; }
+  .nav-item {
+    position: relative; height: 100%;
+    display: flex; align-items: center;
+  }
+  .nav-item > a, .nav-item > button {
+    font-size: 13px; font-weight: 600; color: var(--navy-soft);
+    padding: 0 16px; height: 100%;
+    display: flex; align-items: center; gap: 4px;
+    background: none; border: none; cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: color .15s, border-color .15s;
+    white-space: nowrap;
+  }
+  .nav-item > a:hover, .nav-item > button:hover {
+    color: var(--navy); border-bottom-color: var(--amber);
+  }
+  .nav-item.active > a, .nav-item.active > button {
+    color: var(--navy); border-bottom-color: var(--amber);
+  }
+
+  /* Dropdown */
+  .nav-dropdown {
+    position: absolute; top: calc(100% + 1px); left: 0;
+    background: var(--white);
+    border: 1px solid var(--grey-200);
+    border-radius: 0 0 var(--r-md) var(--r-md);
+    box-shadow: var(--shadow-float);
+    min-width: 220px; padding: 8px 0;
+    opacity: 0; visibility: hidden; transform: translateY(-6px);
+    transition: opacity .2s, transform .2s, visibility .2s;
+    z-index: 100;
+  }
+  .nav-item:hover .nav-dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+  .dropdown-link {
+    display: block; padding: 9px 20px;
+    font-size: 13px; font-weight: 500; color: var(--navy-soft);
+    transition: background .15s, color .15s;
+  }
+  .dropdown-link:hover { background: var(--amber-soft); color: var(--navy); }
+  .dropdown-divider { height: 1px; background: var(--grey-100); margin: 4px 0; }
+
+  /* Nav right */
+  .nav-right { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+
+  /* Hamburger */
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px;
+    background: none; border: none; cursor: pointer; padding: 6px;
+  }
+  .hline { width: 22px; height: 2px; background: var(--navy); border-radius: 2px; transition: transform .25s, opacity .25s; }
+
+  /* Mobile menu */
+  .mobile-menu {
+    display: none; position: fixed; top: 93px; left: 0; right: 0; bottom: 0;
+    background: var(--white); z-index: 999;
+    padding: 24px; overflow-y: auto;
+    flex-direction: column; gap: 4px;
+  }
+  .mobile-menu.open { display: flex; }
+  .mob-link {
+    font-size: 16px; font-weight: 600; color: var(--navy);
+    padding: 13px 0; border-bottom: 1px solid var(--grey-100);
+    display: block;
+  }
+  .mob-sub {
+    font-size: 14px; color: var(--navy-mid);
+    padding: 8px 0 8px 16px; border-bottom: 1px solid var(--grey-50);
+    display: block;
+  }
+
+  /* ══════════════════════════════════════════════════════
+     HERO — Full-width banner with 1920×700 group photo
+  ══════════════════════════════════════════════════════ */
+  .hero {
+    position: relative; overflow: hidden;
+    height: 580px;
+    border-bottom: 1px solid var(--grey-200);
+  }
+
+  /* Full-bleed background image */
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      url('./images/hero-banner.jpg')
+      center/cover no-repeat;
+    transform: scale(1.01); /* tiny scale prevents edge gap */
+  }
+
+  /* Left gradient overlay — darkens the text area, fades right */
+  .hero-bg::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(
+      105deg,
+      rgba(11,11,11,0.82) 0%,
+      rgba(15,23,42,0.72) 38%,
+      rgba(15,23,42,0.28) 62%,
+      transparent 80%
+    );
+  }
+
+  /* Amber ambient glow bottom-left */
+  .hero-bg::after {
+    content: '';
+    position: absolute; bottom: -40px; left: -40px;
+    width: 320px; height: 320px;
+    background: radial-gradient(circle, rgba(255,176,0,0.20) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* Text panel sits over the image */
+  .hero-inner {
+    position: relative; z-index: 2;
+    height: 100%;
+    display: flex; align-items: center;
+    padding-top: 96px;
+  }
+
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 0; max-width: 560px;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11px; font-weight: 700; color: var(--amber);
+    text-transform: uppercase; letter-spacing: .10em;
+    margin-bottom: 18px;
+  }
+  .eyebrow-line { width: 20px; height: 2px; background: var(--amber); border-radius: 2px; }
+
+  .hero-h1 {
+    font-family: var(--f-head);
+    font-size: clamp(2rem, 3.4vw, 3rem);
+    font-weight: 800; color: var(--white);
+    line-height: 1.08; letter-spacing: -.04em;
+    margin-bottom: 18px;
+  }
+  .hero-h1 .amber { color: var(--amber); }
+
+  .hero-sub {
+    font-size: 15.5px; color: rgba(255,255,255,0.75); line-height: 1.70;
+    max-width: 460px; margin-bottom: 32px;
+  }
+
+  .hero-cta { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 36px; }
+
+  .hero-trust {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 18px;
+    padding-top: 22px; border-top: 1px solid rgba(255,255,255,0.15);
+  }
+  .trust-chip {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 12.5px; color: rgba(255,255,255,0.80); font-weight: 500;
+  }
+  .trust-dot {
+    width: 18px; height: 18px; border-radius: 50%;
+    background: rgba(255,176,0,0.25); border: 1px solid rgba(255,176,0,0.50);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .trust-dot svg { width: 9px; height: 9px; }
+
+  /* Floating stats card — bottom-right of hero */
+  .hero-overlay-card {
+    position: absolute; bottom: 32px; right: 40px; z-index: 3;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.85);
+    border-radius: var(--r-lg); padding: 18px 24px;
+    box-shadow: var(--shadow-float); min-width: 210px;
+    animation: floatCard 5s ease-in-out infinite;
+  }
+  @keyframes floatCard {
+    0%,100% { transform: translateY(0); }
+    50%      { transform: translateY(-6px); }
+  }
+  .oc-label {
+    font-size: 10px; font-weight: 700; color: var(--amber-deep);
+    text-transform: uppercase; letter-spacing: .09em; margin-bottom: 6px;
+  }
+  .oc-stat {
+    font-family: var(--f-head); font-size: 28px; font-weight: 800;
+    color: var(--navy); letter-spacing: -.03em; line-height: 1;
+    margin-bottom: 2px;
+  }
+  .oc-stat .a { color: var(--amber-deep); }
+  .oc-desc { font-size: 11.5px; color: var(--navy-mid); font-weight: 500; }
+
+  /* ══════════════════════════════════════════════════════
+     STUDENT CAROUSEL
+  ══════════════════════════════════════════════════════ */
+  /* Student photo grid */
+  .student-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+    margin-top: 40px;
+  }
+  .student-tile {
+    position: relative; border-radius: 12px; overflow: hidden;
+    aspect-ratio: 1/1; cursor: pointer;
+    box-shadow: 0 2px 10px rgba(15,23,42,0.10);
+  }
+  .student-tile img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform .4s ease;
+    display: block;
+  }
+  .student-tile:hover img { transform: scale(1.07); }
+  .student-tile-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 40%, rgba(11,11,11,0.82) 100%);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 12px 10px;
+    opacity: 0; transition: opacity .28s;
+  }
+  .student-tile:hover .student-tile-overlay { opacity: 1; }
+  .student-tile-name { font-family: var(--f-head); font-size: 12px; font-weight: 700; color: var(--white); line-height: 1.2; }
+  .student-tile-role { font-size: 10.5px; color: var(--amber); margin-top: 2px; }
+
+  /* ══════════════════════════════════════════════════════
+     STATS BAR
+  ══════════════════════════════════════════════════════ */
+  .stats-bar {
+    background: var(--white);
+    border-top: 1px solid var(--grey-200);
+    border-bottom: 1px solid var(--grey-200);
+    padding: 0;
+    margin-top: 48px;
+    box-shadow: 0 1px 0 var(--grey-200), inset 0 1px 0 var(--grey-200);
+  }
+  .stats-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+  }
+  .stat-col {
+    padding: 36px 24px; text-align: center;
+    border-right: 1px solid var(--grey-200);
+    transition: background .2s;
+  }
+  .stat-col:hover { background: var(--amber-soft); }
+  .stat-col:last-child { border-right: none; }
+  .stat-n {
+    font-family: var(--f-head); font-size: 2.4rem; font-weight: 800;
+    color: var(--navy); letter-spacing: -.04em; line-height: 1; margin-bottom: 6px;
+  }
+  .stat-n .a { color: var(--amber-deep); }
+  .stat-d {
+    font-size: 11.5px; color: var(--navy-mid);
+    text-transform: uppercase; letter-spacing: .08em; font-weight: 600;
+  }
+
+  /* ══════════════════════════════════════════════════════
+     PARTNERS TICKER
+  ══════════════════════════════════════════════════════ */
+  .partners-band { background: var(--white); padding: 20px 0; border-bottom: 1px solid var(--grey-200); overflow: hidden; }
+  .partners-label {
+    font-size: 10.5px; font-weight: 700; color: var(--navy-light);
+    text-transform: uppercase; letter-spacing: .10em; text-align: center; margin-bottom: 14px;
+  }
+  .ticker-wrap { display: flex; gap: 0; overflow: hidden; }
+  .ticker-track {
+    display: flex; gap: 0; align-items: center;
+    animation: ticker 28s linear infinite; white-space: nowrap;
+  }
+  .ticker-item {
+    padding: 6px 28px;
+    font-family: var(--f-head); font-size: 12px; font-weight: 700;
+    color: var(--navy-light); letter-spacing: .06em; text-transform: uppercase;
+    border-right: 1px solid var(--grey-200);
+    flex-shrink: 0;
+  }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ══════════════════════════════════════════════════════
+     AUSBILDUNG INTRO  (2-col IBM content layout)
+  ══════════════════════════════════════════════════════ */
+  .ausb-intro { background: var(--white); }
+  .ausb-intro-inner {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 0; border-top: 1px solid var(--grey-200);
+  }
+  .ausb-left {
+    padding: 72px 56px 72px 0;
+    border-right: 1px solid var(--grey-200);
+  }
+  .section-eyebrow {
+    font-size: 10.5px; font-weight: 700; color: var(--amber-deep);
+    text-transform: uppercase; letter-spacing: .12em; margin-bottom: 14px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .section-eyebrow::before {
+    content: ''; width: 18px; height: 2px;
+    background: var(--amber); border-radius: 2px; flex-shrink: 0;
+  }
+  .section-h2 {
+    font-family: var(--f-head); font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+    font-weight: 800; color: var(--navy);
+    line-height: 1.12; letter-spacing: -.035em; margin-bottom: 16px;
+  }
+  .section-body {
+    font-size: 15px; color: var(--navy-mid); line-height: 1.75;
+    max-width: 520px; margin-bottom: 28px;
+  }
+  .insight-box {
+    background: var(--amber-soft); border-left: 3px solid var(--amber);
+    border-radius: 0 var(--r-sm) var(--r-sm) 0;
+    padding: 14px 18px; margin-bottom: 28px;
+  }
+  .insight-label {
+    font-size: 9.5px; font-weight: 700; color: var(--amber-deep);
+    text-transform: uppercase; letter-spacing: .09em; margin-bottom: 4px;
+  }
+  .insight-text { font-size: 13.5px; font-weight: 600; color: var(--navy-soft); line-height: 1.50; }
+
+  .ausb-right {
+    padding: 72px 0 72px 56px;
+  }
+
+  /* ══════════════════════════════════════════════════════
+     PROGRAM CARDS
+  ══════════════════════════════════════════════════════ */
+  .programs { background: var(--grey-50); border-top: 1px solid var(--grey-200); }
+  .programs-header {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    margin-bottom: 40px; flex-wrap: wrap; gap: 16px;
+  }
+  .prog-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+  }
+  .prog-card.hidden-card {
+    display: none;
+  }
+  .prog-card.hidden-card.revealed {
+    display: block;
+    animation: fadeUp .5s ease both;
+  }
+  #view-all-btn.expanded svg {
+    transform: rotate(180deg);
+  }
+  .employer-card.hidden-employer {
+    display: none;
+  }
+  .employer-card.hidden-employer.revealed {
+    display: flex;
+    animation: fadeUp .5s ease both;
+  }
+  #view-more-employers-btn.expanded svg {
+    transform: rotate(180deg);
+  }
+  .prog-card {
+    background: var(--white); border: 1px solid var(--grey-200);
+    border-radius: var(--r-lg); overflow: hidden;
+    box-shadow: var(--shadow-card);
+    transition: box-shadow .25s, border-color .25s, transform .25s;
+    cursor: pointer;
+  }
+  .prog-card:hover {
+    box-shadow: var(--shadow-float); border-color: var(--amber); transform: translateY(-4px);
+  }
+  .prog-img { aspect-ratio: 4/3; overflow: hidden; position: relative; }
+  .prog-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+  .prog-card:hover .prog-img img { transform: scale(1.05); }
+  .prog-code {
+    position: absolute; top: 10px; left: 10px;
+    background: var(--amber); border-radius: 4px;
+    padding: 2px 8px; font-size: 10px; font-weight: 800;
+    color: var(--charcoal); letter-spacing: .05em;
+  }
+  .prog-body { padding: 16px; }
+  .prog-title {
+    font-family: var(--f-head); font-size: 13.5px; font-weight: 700;
+    color: var(--navy); margin-bottom: 4px; letter-spacing: -.01em;
+  }
+  .prog-sub { font-size: 11.5px; color: var(--navy-mid); margin-bottom: 10px; line-height: 1.50; }
+  .prog-meta {
+    display: flex; flex-direction: column; gap: 4px;
+    padding-top: 10px; border-top: 1px solid var(--grey-100);
+  }
+  .prog-level {
+    display: flex; justify-content: space-between;
+    font-size: 11px; color: var(--navy-mid);
+  }
+  .prog-level span:last-child { font-weight: 700; color: var(--navy); }
+  .prog-skills {
+    display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px;
+  }
+  .skill-tag {
+    background: var(--grey-50); border: 1px solid var(--grey-200);
+    border-radius: 4px; padding: 2px 7px;
+    font-size: 10.5px; color: var(--navy-mid); font-weight: 500;
+  }
+
+  /* ══════════════════════════════════════════════════════
+     EMPLOYER CARDS
+  ══════════════════════════════════════════════════════ */
+  .employers { background: var(--white); border-top: 1px solid var(--grey-200); }
+  .employers-header { margin-bottom: 48px; }
+  .employers-header .section-h2 { max-width: 600px; }
+  .employers-header .section-eyebrow { margin-bottom: 10px; }
+  .employers-tagline {
+    font-size: 15px; color: var(--navy-mid); margin-top: 12px;
+    max-width: 520px; line-height: 1.65;
+  }
+  .employer-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+  }
+  .employer-card {
+    background: var(--white);
+    border: 1px solid var(--grey-200);
+    border-radius: 18px;
+    padding: 24px 22px 20px;
+    box-shadow: 0 2px 12px rgba(15,23,42,0.07);
+    transition: box-shadow .28s, border-color .28s, transform .28s;
+    display: flex; flex-direction: column; gap: 0;
+    position: relative; overflow: hidden;
+  }
+  .employer-card::after {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: transparent;
+    transition: background .28s;
+    border-radius: 18px 18px 0 0;
+  }
+  .employer-card:hover {
+    box-shadow: 0 12px 40px rgba(15,23,42,0.13);
+    border-color: var(--amber);
+    transform: translateY(-5px);
+  }
+  .employer-card:hover::after {
+    background: var(--amber);
+  }
+  .employer-logo-wrap {
+    height: 56px; display: flex; align-items: center; margin-bottom: 20px;
+  }
+  .employer-logo-wrap img {
+    max-height: 48px; max-width: 140px;
+    object-fit: contain; object-position: left center;
+    filter: grayscale(20%);
+    transition: filter .28s;
+  }
+  .employer-card:hover .employer-logo-wrap img { filter: grayscale(0%); }
+  .employer-name {
+    font-family: var(--f-head); font-size: 16px; font-weight: 700;
+    color: var(--navy); margin-bottom: 6px; letter-spacing: -.015em;
+  }
+  .employer-sector {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: var(--amber-soft); color: var(--amber-deep);
+    border: 1px solid #F0CC7A; border-radius: 6px;
+    padding: 3px 9px; font-size: 11px; font-weight: 700;
+    letter-spacing: .04em; text-transform: uppercase;
+    margin-bottom: 16px; width: fit-content;
+  }
+  .employer-meta {
+    display: flex; flex-direction: column; gap: 8px;
+    padding: 16px 0; border-top: 1px solid var(--grey-100);
+    border-bottom: 1px solid var(--grey-100); margin-bottom: 18px;
+  }
+  .employer-meta-row {
+    display: flex; align-items: center; gap: 7px;
+    font-size: 13px; color: var(--navy-mid);
+  }
+  .employer-meta-row svg { flex-shrink: 0; }
+  .employer-meta-row strong { color: var(--navy); font-weight: 600; }
+  .employer-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; flex-wrap: wrap;
+  }
+  .positions-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: #F0FDF4; border: 1px solid #A7F3D0; border-radius: 100px;
+    padding: 4px 12px; font-size: 12px; font-weight: 600; color: #047857;
+  }
+  .positions-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: #10B981; display: inline-block;
+  }
+  .employer-cta {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: var(--navy); color: var(--white);
+    border-radius: 10px; padding: 9px 18px;
+    font-size: 13px; font-weight: 700; font-family: var(--f-head);
+    letter-spacing: .01em; text-decoration: none;
+    border: none; cursor: pointer;
+    transition: background .22s, transform .18s;
+  }
+  .employer-cta:hover { background: var(--amber); color: var(--charcoal); transform: scale(1.03); }
+  .employer-cta svg { transition: transform .2s; }
+  .employer-cta:hover svg { transform: translateX(3px); }
+  .employers-bottom {
+    display: flex; justify-content: center; margin-top: 44px;
+  }
+  .employers-bottom-note {
+    font-size: 13.5px; color: var(--navy-mid);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .employers-bottom-note span { color: var(--amber-deep); font-weight: 700; }
+
+  /* ══════════════════════════════════════════════════════
+     ABOUT  (2-col with real photos)
+  ══════════════════════════════════════════════════════ */
+  .about { background: var(--white); }
+  .about-header { margin-bottom: 48px; max-width: 680px; }
+  .about-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px;
+  }
+  .about-card {
+    border: 1px solid var(--grey-200); border-radius: var(--r-lg); overflow: hidden;
+    box-shadow: var(--shadow-card);
+    transition: box-shadow .25s, border-color .25s;
+  }
+  .about-card:hover { box-shadow: var(--shadow-float); border-color: var(--amber); }
+  .about-card-img { height: 220px; overflow: hidden; }
+  .about-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+  .about-card:hover .about-card-img img { transform: scale(1.04); }
+  .about-card-body { padding: 24px; }
+  .about-card-tag {
+    font-size: 10px; font-weight: 700; color: var(--amber-deep);
+    text-transform: uppercase; letter-spacing: .09em; margin-bottom: 8px;
+  }
+  .about-card-title {
+    font-family: var(--f-head); font-size: 16px; font-weight: 700;
+    color: var(--navy); margin-bottom: 8px; letter-spacing: -.01em;
+  }
+  .about-card-text { font-size: 13.5px; color: var(--navy-mid); line-height: 1.65; }
+
+  /* ══════════════════════════════════════════════════════
+     HOW WE GUARANTEE SUCCESS
+  ══════════════════════════════════════════════════════ */
+  .guarantee { background: var(--navy); color: var(--white); }
+  .guar-header { margin-bottom: 56px; }
+  .guar-header .section-eyebrow { color: var(--amber); }
+  .guar-header .section-eyebrow::before { background: var(--amber); }
+  .guar-header .section-h2 { color: var(--white); }
+  .guar-header .section-body { color: var(--navy-light); max-width: 560px; }
+  .guar-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+    border: 1px solid rgba(255,255,255,.08); border-radius: var(--r-lg);
+    overflow: hidden;
+  }
+  .guar-item {
+    padding: 36px 28px;
+    border-right: 1px solid rgba(255,255,255,.08);
+    transition: background .25s;
+  }
+  .guar-item:last-child { border-right: none; }
+  .guar-item:hover { background: rgba(255,176,0,.07); }
+  .guar-num {
+    font-family: var(--f-head); font-size: 11px; font-weight: 800;
+    color: var(--amber); letter-spacing: .08em; margin-bottom: 16px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .guar-num::after { content: ''; flex: 1; height: 1px; background: rgba(255,176,0,.25); }
+  .guar-title {
+    font-family: var(--f-head); font-size: 14.5px; font-weight: 700;
+    color: var(--white); margin-bottom: 10px; line-height: 1.3;
+  }
+  .guar-text { font-size: 13px; color: var(--navy-light); line-height: 1.65; }
+  .guar-policy {
+    margin-top: 24px;
+    background: rgba(255,176,0,.10); border: 1px solid rgba(255,176,0,.25);
+    border-radius: var(--r-md); padding: 20px 28px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .guar-policy-icon { font-size: 24px; flex-shrink: 0; }
+  .guar-policy-title {
+    font-family: var(--f-head); font-size: 14px; font-weight: 700; color: var(--amber); margin-bottom: 3px;
+  }
+  .guar-policy-text { font-size: 13px; color: var(--navy-light); }
+
+  /* ══════════════════════════════════════════════════════
+     SUCCESS STORIES
+  ══════════════════════════════════════════════════════ */
+  .stories { background: var(--grey-50); }
+  .stories-header { margin-bottom: 48px; }
+  .story-featured {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+    border: 1px solid var(--grey-200); border-radius: var(--r-xl);
+    overflow: hidden; background: var(--white);
+    box-shadow: var(--shadow-card); margin-bottom: 24px;
+  }
+  .story-img { overflow: hidden; min-height: 360px; }
+  .story-img img { width: 100%; height: 100%; object-fit: cover; }
+  .story-body {
+    padding: 48px; display: flex; flex-direction: column; justify-content: center;
+    border-left: 1px solid var(--grey-200);
+  }
+  .story-tag {
+    font-size: 10px; font-weight: 700; color: var(--amber-deep);
+    text-transform: uppercase; letter-spacing: .10em; margin-bottom: 16px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .story-tag::before { content: ''; width: 16px; height: 2px; background: var(--amber); }
+  .story-quote {
+    font-family: var(--f-head); font-size: 18px; font-weight: 600;
+    color: var(--navy); line-height: 1.55; margin-bottom: 24px;
+    font-style: italic;
+  }
+  .story-quote::before { content: '\201C'; color: var(--amber); }
+  .story-quote::after  { content: '\201D'; color: var(--amber); }
+  .story-person { display: flex; align-items: center; gap: 12px; }
+  .story-avatar {
+    width: 44px; height: 44px; border-radius: 50%; object-fit: cover;
+    border: 2.5px solid var(--amber);
+  }
+  .story-name { font-family: var(--f-head); font-size: 14px; font-weight: 700; color: var(--navy); }
+  .story-role { font-size: 12px; color: var(--navy-mid); margin-top: 2px; }
+
+  /* Story grid */
+  .story-mini-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+  }
+  .story-mini {
+    border-radius: var(--r-lg); overflow: hidden;
+    position: relative; aspect-ratio: 3/4;
+    box-shadow: var(--shadow-card);
+  }
+  .story-mini img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+  .story-mini:hover img { transform: scale(1.05); }
+  .story-mini-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 40%, rgba(11,11,11,.80) 100%);
+    display: flex; flex-direction: column; justify-content: flex-end; padding: 16px;
+    opacity: 0; transition: opacity .25s;
+  }
+  .story-mini:hover .story-mini-overlay { opacity: 1; }
+  .story-mini-name { font-family: var(--f-head); font-size: 13px; font-weight: 700; color: var(--white); }
+  .story-mini-role { font-size: 11px; color: var(--amber); margin-top: 2px; }
+
+  /* ══════════════════════════════════════════════════════
+     PROCESS
+  ══════════════════════════════════════════════════════ */
+  .process { background: #F8F9FA; border-top: 1px solid var(--grey-200); }
+  .process-header {
+    text-align: center; margin-bottom: 64px;
+  }
+  .process-eyebrow {
+    display: flex; align-items: center; justify-content: center; gap: 14px;
+    font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--amber-deep); margin-bottom: 20px;
+  }
+  .process-eyebrow::before, .process-eyebrow::after {
+    content: ''; height: 2px; width: 48px;
+    background: var(--amber);
+  }
+  .process-h2 {
+    font-family: var(--f-head); font-size: clamp(30px, 4vw, 48px);
+    font-weight: 800; color: var(--navy); line-height: 1.15;
+    letter-spacing: -.025em;
+  }
+  /* Timeline */
+  .process-timeline {
+    position: relative; display: flex;
+    justify-content: space-between; align-items: flex-start;
+  }
+  .process-timeline::before {
+    content: '';
+    position: absolute; top: 35px; left: calc(10% + 35px); right: calc(10% + 35px);
+    height: 2px; background: var(--amber); z-index: 0;
+  }
+  .proc-step {
+    display: flex; flex-direction: column; align-items: center;
+    text-align: center; flex: 1; padding: 0 12px;
+    position: relative; z-index: 1;
+  }
+  .proc-num {
+    width: 70px; height: 70px; border-radius: 50%;
+    background: var(--amber); color: var(--charcoal);
+    font-family: var(--f-head); font-size: 24px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 24px; flex-shrink: 0;
+    box-shadow: 0 4px 20px rgba(255,176,0,0.35);
+    transition: transform .25s, box-shadow .25s;
+  }
+  .proc-step:hover .proc-num {
+    transform: scale(1.1);
+    box-shadow: 0 8px 28px rgba(255,176,0,0.45);
+  }
+  .proc-title {
+    font-family: var(--f-head); font-size: 15px; font-weight: 700;
+    color: var(--navy); margin-bottom: 10px; letter-spacing: -.01em;
+  }
+  .proc-desc { font-size: 13px; color: var(--navy-mid); line-height: 1.65; max-width: 180px; }
+
+  /* ══════════════════════════════════════════════════════
+     ELIGIBILITY  (IBM 2-col)
+  ══════════════════════════════════════════════════════ */
+  .eligibility { background: var(--grey-50); border-top: 1px solid var(--grey-200); }
+  .elig-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .elig-list { display: flex; flex-direction: column; gap: 0; }
+  .elig-row {
+    display: flex; align-items: flex-start; gap: 16px;
+    padding: 20px 0; border-bottom: 1px solid var(--grey-200);
+  }
+  .elig-row:first-child { padding-top: 0; }
+  .elig-bullet {
+    width: 26px; height: 26px; border-radius: 50%;
+    background: var(--amber); flex-shrink: 0; margin-top: 1px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 800; color: var(--charcoal);
+  }
+  .elig-t h4 { font-family: var(--f-head); font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 3px; }
+  .elig-t p  { font-size: 13px; color: var(--navy-mid); line-height: 1.60; }
+
+  /* Lead form */
+  .lead-form {
+    background: var(--white); border: 1px solid var(--grey-200);
+    border-radius: var(--r-xl); padding: 36px; box-shadow: var(--shadow-card);
+  }
+  .lead-title { font-family: var(--f-head); font-size: 20px; font-weight: 800; color: var(--navy); margin-bottom: 6px; letter-spacing: -.025em; }
+  .lead-sub { font-size: 13.5px; color: var(--navy-mid); line-height: 1.60; margin-bottom: 24px; }
+  .field {
+    width: 100%; height: 46px; padding: 0 14px;
+    border: 1.5px solid var(--grey-200); border-radius: var(--r-md);
+    font-family: var(--f-body); font-size: 13.5px; color: var(--navy);
+    background: var(--grey-50); outline: none; margin-bottom: 12px;
+    transition: border-color .2s, box-shadow .2s, background .2s;
+  }
+  .field::placeholder { color: var(--navy-light); }
+  .field:focus { border-color: var(--amber); background: var(--white); box-shadow: 0 0 0 3px rgba(255,176,0,.13); }
+  select.field { cursor: pointer; }
+  .lead-submit {
+    width: 100%; height: 48px; background: var(--amber); border: none; border-radius: var(--r-md);
+    font-family: var(--f-head); font-size: 14.5px; font-weight: 700; color: var(--charcoal);
+    cursor: pointer; box-shadow: var(--shadow-amber);
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    transition: background .2s, transform .15s;
+    margin-bottom: 12px;
+  }
+  .lead-submit:hover { background: var(--amber-hover); transform: translateY(-1px); }
+  .lead-note { font-size: 11.5px; color: var(--navy-light); text-align: center; }
+
+  /* ══════════════════════════════════════════════════════
+     CTA STRIP
+  ══════════════════════════════════════════════════════ */
+  .cta-strip { background: var(--grey-50); padding: 56px 0; }
+  .cta-card {
+    background: linear-gradient(135deg, #FEFCE8 0%, #FFF8D6 50%, #FEFCE8 100%);
+    border-radius: 28px;
+    padding: 56px 64px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 48px; flex-wrap: wrap;
+    box-shadow: 0 2px 40px rgba(255,176,0,0.12);
+  }
+  .cta-left { flex: 1; min-width: 280px; }
+  .cta-eyebrow {
+    font-size: 11px; font-weight: 700; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--amber-deep);
+    margin-bottom: 16px; display: block;
+  }
+  .cta-h {
+    font-family: var(--f-head); font-size: clamp(28px, 3.2vw, 44px);
+    font-weight: 800; color: var(--navy); letter-spacing: -.03em;
+    line-height: 1.12; margin-bottom: 16px;
+  }
+  .cta-s { font-size: 15px; color: var(--navy-mid); line-height: 1.65; max-width: 480px; }
+  .cta-right {
+    display: flex; flex-direction: column;
+    align-items: center; gap: 16px; flex-shrink: 0;
+  }
+  .btn-dark-lg {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--navy); color: var(--white);
+    font-family: var(--f-head); font-size: 15px; font-weight: 700;
+    padding: 18px 36px; border-radius: 100px; flex-shrink: 0;
+    white-space: nowrap;
+    transition: background .2s, transform .15s, box-shadow .2s;
+    box-shadow: 0 4px 20px rgba(15,23,42,0.2);
+  }
+  .btn-dark-lg:hover { background: var(--charcoal); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(15,23,42,0.28); }
+  .cta-call {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 13.5px; color: var(--navy-mid); font-weight: 500;
+    text-decoration: none; transition: color .2s;
+  }
+  .cta-call:hover { color: var(--navy); }
+
+  /* ══════════════════════════════════════════════════════
+     FOOTER
+  ══════════════════════════════════════════════════════ */
+  .footer { background: var(--navy-deep); color: var(--white); }
+  .footer-top { padding: 64px 0 40px; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+  .footer-logo-name { font-family: var(--f-head); font-size: 15px; font-weight: 800; color: var(--white); letter-spacing: -.02em; }
+  .footer-logo-sub { font-size: 9.5px; color: var(--navy-light); text-transform: uppercase; letter-spacing: .07em; margin-top: 2px; }
+  .footer-desc { font-size: 13px; color: var(--navy-light); line-height: 1.70; margin-top: 16px; max-width: 260px; margin-bottom: 20px; }
+  .footer-socials { display: flex; gap: 8px; }
+  .soc-btn {
+    width: 34px; height: 34px; border-radius: var(--r-sm);
+    background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.09);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; color: var(--navy-light); font-weight: 700;
+    transition: background .2s, color .2s, border-color .2s;
+  }
+  .soc-btn:hover { background: var(--amber); color: var(--charcoal); border-color: var(--amber); }
+  .footer-col-h { font-family: var(--f-head); font-size: 11px; font-weight: 700; color: var(--white); text-transform: uppercase; letter-spacing: .09em; margin-bottom: 16px; }
+  .footer-links { display: flex; flex-direction: column; gap: 10px; }
+  .footer-links a { font-size: 13px; color: var(--navy-light); transition: color .15s; }
+  .footer-links a:hover { color: var(--amber); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,.07); padding: 20px 0;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  }
+  .footer-copy { font-size: 12px; color: var(--navy-light); }
+  .footer-legal { display: flex; gap: 20px; }
+  .footer-legal a { font-size: 12px; color: var(--navy-light); transition: color .15s; }
+  .footer-legal a:hover { color: var(--amber); }
+
+  /* ══════════════════════════════════════════════════════
+     EVENT GALLERY
+  ══════════════════════════════════════════════════════ */
+  .evt-gallery { background: var(--navy); overflow: hidden; }
+  .evt-gallery-inner { display: flex; flex-direction: column; gap: 0; }
+  .evt-top {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr 148px;
+    min-height: 360px;
+  }
+  .evt-img-main { overflow: hidden; position: relative; }
+  .evt-img-main img {
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: center top;
+    display: block;
+    transition: transform .5s ease;
+  }
+  .evt-img-main:hover img { transform: scale(1.03); }
+  .evt-img-secondary { overflow: hidden; position: relative; border-left: 3px solid var(--navy); }
+  .evt-img-secondary img {
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: center;
+    display: block;
+    transition: transform .5s ease;
+  }
+  .evt-img-secondary:hover img { transform: scale(1.03); }
+  .evt-register-panel {
+    background: var(--charcoal);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 20px; padding: 32px 16px;
+    border-left: 3px solid #1a1a1a;
+    cursor: pointer;
+    transition: background .25s;
+  }
+  .evt-register-panel:hover { background: #1f1f1f; }
+  .evt-register-icon {
+    width: 52px; height: 52px; border-radius: 50%;
+    background: var(--amber); display: flex; align-items: center; justify-content: center;
+    transition: transform .25s;
+  }
+  .evt-register-panel:hover .evt-register-icon { transform: scale(1.1); }
+  .evt-register-label {
+    font-family: var(--f-head); font-size: 16px; font-weight: 800;
+    color: var(--white); text-align: center; line-height: 1.3;
+    letter-spacing: -.01em;
+  }
+  .evt-register-label span { color: var(--amber); display: block; font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 4px; }
+
+  /* ══════════════════════════════════════════════════════
+     ANIMATIONS
+  ══════════════════════════════════════════════════════ */
+  @keyframes fadeUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+  .fade-up { animation: fadeUp .65s ease both; }
+  .d1 { animation-delay: .08s; }
+  .d2 { animation-delay: .16s; }
+  .d3 { animation-delay: .24s; }
+
+  /* ══════════════════════════════════════════════════════
+     RESPONSIVE
+  ══════════════════════════════════════════════════════ */
+  @media (max-width: 1100px) {
+    .prog-grid { grid-template-columns: repeat(2, 1fr); }
+    .employer-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .evt-top { grid-template-columns: 1fr 1fr; min-height: 280px; }
+    .evt-register-panel { display: none; }
+    .guar-grid { grid-template-columns: repeat(2, 1fr); }
+    .guar-item:nth-child(2) { border-right: none; }
+    .guar-item:nth-child(3) { border-top: 1px solid rgba(255,255,255,.08); }
+    .student-grid { grid-template-columns: repeat(4, 1fr); }
+    .story-mini-grid { grid-template-columns: repeat(2, 1fr); }
+    .process-timeline { flex-wrap: wrap; gap: 40px; }
+    .process-timeline::before { display: none; }
+    .proc-step { flex: 0 0 calc(33.33% - 28px); }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 860px) {
+    .hero { height: 480px; }
+    .hero-bg::before { background: linear-gradient(105deg, rgba(11,11,11,0.88) 0%, rgba(15,23,42,0.80) 55%, rgba(15,23,42,0.45) 100%); }
+    .hero-overlay-card { bottom: 16px; right: 16px; }
+    .ausb-intro-inner { grid-template-columns: 1fr; }
+    .ausb-left { padding: 56px 0 40px; border-right: none; border-bottom: 1px solid var(--grey-200); }
+    .ausb-right { padding: 40px 0 56px; }
+    .about-grid { grid-template-columns: 1fr; }
+    .story-featured { grid-template-columns: 1fr; }
+    .story-img { min-height: 260px; }
+    .story-body { border-left: none; border-top: 1px solid var(--grey-200); padding: 32px; }
+    .elig-grid { grid-template-columns: 1fr; gap: 40px; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .stat-col:nth-child(2) { border-right: none; }
+    .stat-col:nth-child(3) { border-top: 1px solid var(--grey-200); }
+    .nav-items, .nav-right .btn-ghost-nav { display: none; }
+    .hamburger { display: flex; }
+    .cta-card { flex-direction: column; text-align: center; padding: 40px 32px; border-radius: 20px; }
+    .cta-right { width: 100%; }
+    .cta-s { max-width: 100%; }
+    .prog-grid { grid-template-columns: repeat(2, 1fr); }
+    .guar-grid { grid-template-columns: 1fr; }
+    .guar-item { border-right: none; border-top: 1px solid rgba(255,255,255,.08); }
+    .guar-item:first-child { border-top: none; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 560px) {
+    .hero { height: 520px; }
+    .hero-overlay-card { display: none; }
+    .employer-grid { grid-template-columns: 1fr; }
+    .evt-top { grid-template-columns: 1fr; min-height: auto; }
+    .evt-img-main, .evt-img-secondary { height: 240px; }
+    .prog-grid { grid-template-columns: 1fr; }
+    .proc-step { flex: 0 0 calc(50% - 24px); }
+    .student-grid { grid-template-columns: repeat(3, 1fr); }
+    .story-mini-grid { grid-template-columns: 1fr 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+    .container { padding: 0 20px; }
+    .section-pad { padding: 64px 0; }
+  }
+
+  *:focus-visible { outline: 2.5px solid var(--amber); outline-offset: 3px; border-radius: var(--r-sm); }
+  </style>
+</head>
+<body>
+
+<!-- ▓▓ GERMANY STRIPE ▓▓ -->
+<div class="de-stripe" role="presentation" aria-hidden="true"></div>
+
+<!-- ════════════════════════════════════════════════════
+     NAVBAR
+════════════════════════════════════════════════════ -->
+<header class="navbar" id="navbar" role="banner">
+
+  <!-- Main nav -->
+  <div class="container">
+    <nav class="nav-main-inner" aria-label="Main navigation">
+
+      <a href="/" class="nav-logo" aria-label="Career360 Academy home">
+        <div class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="6.5" stroke="#111827" stroke-width="1.8"/><circle cx="9" cy="9" r="2.2" fill="#111827"/><path d="M9 2.5V4.5M9 13.5V15.5M2.5 9H4.5M13.5 9H15.5" stroke="#111827" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </div>
+        <div class="logo-text">
+          <div class="logo-name">Career360 Academy</div>
+          <div class="logo-sub">Ausbildung Program</div>
+        </div>
+      </a>
+
+      <ul class="nav-items" role="list">
+        <li class="nav-item"><a href="#about">Academy</a></li>
+
+        <li class="nav-item">
+          <button aria-haspopup="true" aria-expanded="false">
+            Programs
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2 4l3 3 3-3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="nav-dropdown" role="menu">
+            <a href="#programs" class="dropdown-link" role="menuitem">Ausbildung Pathway</a>
+            <a href="#process" class="dropdown-link" role="menuitem">Student Journey</a>
+            <div class="dropdown-divider"></div>
+            <a href="#" class="dropdown-link" role="menuitem">Exams & Certification</a>
+            <a href="#" class="dropdown-link" role="menuitem">Trainers</a>
+            <a href="#" class="dropdown-link" role="menuitem">Resources</a>
+          </div>
+        </li>
+
+        <li class="nav-item"><a href="#" >German Courses</a></li>
+        <li class="nav-item"><a href="#" >Learning Modes</a></li>
+        <li class="nav-item"><a href="#stories">Success Stories</a></li>
+        <li class="nav-item"><a href="#" >Pricing</a></li>
+        <li class="nav-item"><a href="#eligibility">Contact</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <a href="#" class="btn-ghost-nav">Log in</a>
+        <a href="#eligibility" class="btn-amber">
+          Apply Now
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+        <span class="hline"></span><span class="hline"></span><span class="hline"></span>
+      </button>
+
+    </nav>
+  </div>
+</header>
+
+<!-- Mobile menu -->
+<div class="mobile-menu" id="mob-menu" aria-hidden="true" role="dialog" aria-label="Navigation">
+  <a href="#about" class="mob-link">Academy</a>
+  <a href="#programs" class="mob-link">Ausbildung Pathway</a>
+  <a href="#process" class="mob-link">Student Journey</a>
+  <a href="#" class="mob-sub">German Courses</a>
+  <a href="#" class="mob-sub">Learning Modes</a>
+  <a href="#stories" class="mob-link">Success Stories</a>
+  <a href="#" class="mob-link">Pricing</a>
+  <a href="#eligibility" class="mob-link">Contact</a>
+  <a href="#eligibility" class="btn-amber" style="margin-top:12px; justify-content:center;">Apply Now</a>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     HERO  — Full-width 1920×700 banner
+════════════════════════════════════════════════════ -->
+<section class="hero" aria-labelledby="hero-h1">
+
+  <!-- Background image + gradient overlays -->
+  <div class="hero-bg" aria-hidden="true"></div>
+
+  <!-- Content -->
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-left">
+        <p class="hero-eyebrow fade-up">
+          <span class="eyebrow-line"></span>
+          Ausbildung Program &nbsp;·&nbsp; 2025 Cohort Open
+        </p>
+        <h1 class="hero-h1 fade-up d1" id="hero-h1">
+          Master German.<br />
+          Build Your Future<br />
+          in <span class="amber">Germany.</span>
+        </h1>
+        <p class="hero-sub fade-up d2">
+          Career360 Academy offers expert-led German Training, Ausbildung guidance,
+          Healthcare career support, and Study Abroad assistance — all under one roof.
+          Your journey to Germany starts here.
+        </p>
+        <div class="hero-cta fade-up d3">
+          <a href="#eligibility" class="btn-amber">
+            Explore Programs
+            <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M2 6.5h9M8 3.5L11 6.5 8 9.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="#process" class="btn-outline-white">How It Works</a>
+        </div>
+        <div class="hero-trust fade-up d3">
+          <div class="trust-chip">
+            <div class="trust-dot" aria-hidden="true"><svg viewBox="0 0 9 9" fill="none"><path d="M1.5 4.5l2 2L7.5 2.5" stroke="#FFB000" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            No IELTS Required
+          </div>
+          <div class="trust-chip">
+            <div class="trust-dot" aria-hidden="true"><svg viewBox="0 0 9 9" fill="none"><path d="M1.5 4.5l2 2L7.5 2.5" stroke="#FFB000" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            Paid Training
+          </div>
+          <div class="trust-chip">
+            <div class="trust-dot" aria-hidden="true"><svg viewBox="0 0 9 9" fill="none"><path d="M1.5 4.5l2 2L7.5 2.5" stroke="#FFB000" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            PR in 2–3 Years
+          </div>
+          <div class="trust-chip">
+            <div class="trust-dot" aria-hidden="true"><svg viewBox="0 0 9 9" fill="none"><path d="M1.5 4.5l2 2L7.5 2.5" stroke="#FFB000" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            500+ Placed
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating stats card — bottom-right -->
+  <div class="hero-overlay-card" role="complementary" aria-label="Student placement stats">
+    <div class="oc-label">Learner Outcome</div>
+    <div class="oc-stat"><span class="a">500</span>+</div>
+    <div class="oc-desc">Students placed in Germany</div>
+  </div>
+
+</section>
+
+
+<!-- ════════════════════════════════════════════════════
+     AUSBILDUNG INTRO
+════════════════════════════════════════════════════ -->
+<section class="ausb-intro section-pad" id="about" aria-labelledby="ausb-h2">
+  <div class="container">
+    <div class="ausb-intro-inner">
+      <div class="ausb-left">
+        <p class="section-eyebrow">What Is Ausbildung</p>
+        <h2 class="section-h2" id="ausb-h2">
+          AUSBILDUNG<br />in Germany.
+        </h2>
+        <p class="section-body">
+          Ausbildung is Germany's dual vocational training system that combines practical
+          work in a company with classroom learning. You earn while you learn — and upon
+          completion receive a state-recognised qualification valid across the EU.
+        </p>
+        <div class="insight-box">
+          <div class="insight-label">Strategic Insight</div>
+          <div class="insight-text">Demand: Germany needs <strong>400,000 skilled workers annually.</strong> The government actively fast-tracks international Ausbildung candidates with priority visa processing.</div>
+        </div>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <a href="#programs" class="btn-amber">Explore Pathways</a>
+          <a href="#" class="btn-outline-navy">Download Guide Book</a>
+        </div>
+      </div>
+
+      <div class="ausb-right">
+        <p class="section-eyebrow">Why Career360</p>
+        <h2 class="section-h2">We build the bridge<br />between ambition and<br />opportunity in Germany.</h2>
+        <p class="section-body">
+          Career360 Academy is more than a training institute. We are a complete Germany
+          career hub dedicated to helping Indian students and professionals achieve their
+          dreams through expert German language training, end-to-end Ausbildung support,
+          specialised healthcare pathways, and transparent study abroad guidance.
+          Our data-driven approach ensures every learner is matched with the right opportunity.
+        </p>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:8px;">
+          <div style="background:var(--grey-50); border:1px solid var(--grey-200); border-radius:var(--r-md); padding:16px;">
+            <div style="font-size:10px;font-weight:700;color:var(--amber-deep);text-transform:uppercase;letter-spacing:.09em;margin-bottom:6px;">Est. 2024</div>
+            <div style="font-family:var(--f-head);font-size:14px;font-weight:700;color:var(--navy);margin-bottom:4px;">Legacy &amp; Vision</div>
+            <div style="font-size:12.5px;color:var(--navy-mid);line-height:1.55;">500+ learners guided toward German proficiency and international success.</div>
+          </div>
+          <div style="background:var(--grey-50); border:1px solid var(--grey-200); border-radius:var(--r-md); padding:16px;">
+            <div style="font-size:10px;font-weight:700;color:var(--amber-deep);text-transform:uppercase;letter-spacing:.09em;margin-bottom:6px;">Network</div>
+            <div style="font-family:var(--f-head);font-size:14px;font-weight:700;color:var(--navy);margin-bottom:4px;">Study in Germany</div>
+            <div style="font-size:12.5px;color:var(--navy-mid);line-height:1.55;">30+ partner universities and 50+ Ausbildung employers across Germany.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════
+     POPULAR AUSBILDUNG SECTORS
+════════════════════════════════════════════════════ -->
+<section class="programs section-pad" id="programs" aria-labelledby="prog-h2">
+  <div class="container">
+    <div class="programs-header">
+      <div>
+        <p class="section-eyebrow">Ausbildung: Your Career, Our Priority</p>
+        <h2 class="section-h2" id="prog-h2" style="margin-bottom:0;">Popular Ausbildung Sectors</h2>
+        <p style="font-size:13px;color:var(--navy-mid);margin-top:4px;">100% German Ecosystem &nbsp;|&nbsp; Work + Study Model</p>
+      </div>
+      <button id="view-all-btn" onclick="toggleAllPrograms()" class="btn-outline-navy" style="font-size:13px;padding:9px 20px;display:inline-flex;align-items:center;gap:8px;">
+        View All Sectors
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none" style="transition:transform .3s;" aria-hidden="true"><path d="M2 5l4.5 4.5L11 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+
+    <div class="prog-grid" id="prog-grid" role="list">
+
+      <!-- ── Visible by default (first 4) ── -->
+      <article class="prog-card" role="listitem" tabindex="0" aria-label="Nurse Ausbildung" onclick="location.href='ausbildung-programs.html'" style="cursor:pointer">
+        <div class="prog-img">
+          <img src="https://images.pexels.com/photos/3768114/pexels-photo-3768114.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Nurse Ausbildung" loading="lazy" />
+          <span class="prog-code">A1</span>
+        </div>
+        <div class="prog-body">
+          <h3 class="prog-title">Nurse Ausbildung</h3>
+          <p class="prog-sub">Elderly Care &nbsp;·&nbsp; Patient Interaction &nbsp;·&nbsp; Practical Training</p>
+          <div class="prog-meta">
+            <div class="prog-level"><span>Min Level</span><span>B1 (Visa)</span></div>
+            <div class="prog-level"><span>Recommended</span><span>B2</span></div>
+            <div class="prog-skills"><span class="skill-tag">Patient Care</span><span class="skill-tag">Elderly Care</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="prog-card" role="listitem" tabindex="0" aria-label="IT System Integrator" onclick="location.href='ausbildung-programs.html'" style="cursor:pointer">
+        <div class="prog-img">
+          <img src="https://images.pexels.com/photos/1181244/pexels-photo-1181244.jpeg?auto=compress&cs=tinysrgb&w=400" alt="IT System Integrator" loading="lazy" />
+          <span class="prog-code">A2</span>
+        </div>
+        <div class="prog-body">
+          <h3 class="prog-title">IT System Integrator</h3>
+          <p class="prog-sub">Hardware &amp; Networking &nbsp;·&nbsp; Software Support &nbsp;·&nbsp; Logic Development</p>
+          <div class="prog-meta">
+            <div class="prog-level"><span>Min Level</span><span>B1 (Visa)</span></div>
+            <div class="prog-level"><span>Recommended</span><span>B1</span></div>
+            <div class="prog-skills"><span class="skill-tag">Networking</span><span class="skill-tag">Support</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="prog-card" role="listitem" tabindex="0" aria-label="Hotel Specialist" onclick="location.href='ausbildung-programs.html'" style="cursor:pointer">
+        <div class="prog-img">
+          <img src="https://images.pexels.com/photos/4344441/pexels-photo-4344441.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Hotel Specialist" loading="lazy" />
+          <span class="prog-code">A3</span>
+        </div>
+        <div class="prog-body">
+          <h3 class="prog-title">Hotel Specialist</h3>
+          <p class="prog-sub">Management &amp; Ops &nbsp;·&nbsp; Guest Relations &nbsp;·&nbsp; Premium Chains</p>
+          <div class="prog-meta">
+            <div class="prog-level"><span>Min Level</span><span>B1 (Visa)</span></div>
+            <div class="prog-level"><span>Recommended</span><span>B1</span></div>
+            <div class="prog-skills"><span class="skill-tag">Hospitality</span><span class="skill-tag">Guest Ops</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="prog-card" role="listitem" tabindex="0" aria-label="Logistics Technician" onclick="location.href='ausbildung-programs.html'" style="cursor:pointer">
+        <div class="prog-img">
+          <img src="https://images.pexels.com/photos/4481259/pexels-photo-4481259.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Logistics Technician" loading="lazy" />
+          <span class="prog-code">A4</span>
+        </div>
+        <div class="prog-body">
+          <h3 class="prog-title">Logistics Technician</h3>
+          <p class="prog-sub">Supply Chain Ops &nbsp;·&nbsp; Warehouse Mgt &nbsp;·&nbsp; Fast Tracking</p>
+          <div class="prog-meta">
+            <div class="prog-level"><span>Min Level</span><span>A2 (Entry)</span></div>
+            <div class="prog-level"><span>Recommended</span><span>B1</span></div>
+            <div class="prog-skills"><span class="skill-tag">Warehouse</span><span class="skill-tag">Supply Chain</span></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ── Hidden until "View All Sectors" ── -->
+      <article class="prog-card hidden-card" role="listitem" tabindex="0" aria-label="Mechatronics Tech" onclick="location.href='ausbildung-programs.html'" style="cursor:pointer">
+        <div class="prog-img">
+          <img src="https://images.pexels.com/photos/257736/pexels-photo-257736.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Mechatronics Tech" loading="lazy" />
+          <span class="prog-code">A5</span>
+        </div>
+        <div class="prog-body">
+          <h3 class="prog-title">Mechatronics Tech</h3>
+          <p class="prog-sub">Robotics &amp; Control &nbsp;·&nbsp; Industrial Tech &nbsp;·&nbsp; Hands-on Learning</p>
+          <div class="prog-meta">
+            <div class="prog-level"><span>Min Level</span><span>B1</span></div>
+            <div class="prog-level"><span>Recommended</span><span>B1</span></div>
+            <div class="prog-skills"><span class="skill-tag">Robotics</span><span class="skill-tag">Industrial</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="prog-card hidden-card" role="listitem" tabindex="0" aria-label="Fachinformatiker — Software Dev" onclick="location.href='ausbildung-programs.html'" style="cursor:pointer">
+        <div class="prog-img">
+          <img src="https://images.pexels.com/photos/574071/pexels-photo-574071.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Fachinformatiker" loading="lazy" />
+          <span class="prog-code">A6</span>
+        </div>
+        <div class="prog-body">
+          <h3 class="prog-title">Fachinformatiker</h3>
+          <p class="prog-sub">Application Dev &nbsp;·&nbsp; Software Support &nbsp;·&nbsp; Backend &amp; Frontend</p>
+          <div class="prog-meta">
+            <div class="prog-level"><span>Min Level</span><span>B1</span></div>
+            <div class="prog-level"><span>Recommended</span><span>B2</span></div>
+            <div class="prog-skills"><span class="skill-tag">Software Dev</span><span class="skill-tag">Coding</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="prog-card hidden-card" role="listitem" tabindex="0" aria-label="Dental Assistant" onclick="location.href='ausbildung-programs.html'" style="cursor:pointer">
+        <div class="prog-img">
+          <img src="https://images.pexels.com/photos/3881449/pexels-photo-3881449.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Dental Assistant" loading="lazy" />
+          <span class="prog-code">A7</span>
+        </div>
+        <div class="prog-body">
+          <h3 class="prog-title">Dental Assistant</h3>
+          <p class="prog-sub">Oral Care &nbsp;·&nbsp; Clinical Support &nbsp;·&nbsp; Patient Coordination</p>
+          <div class="prog-meta">
+            <div class="prog-level"><span>Min Level</span><span>B1</span></div>
+            <div class="prog-level"><span>Recommended</span><span>B2</span></div>
+            <div class="prog-skills"><span class="skill-tag">Healthcare</span><span class="skill-tag">Clinical</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="prog-card hidden-card" role="listitem" tabindex="0" aria-label="Business Administration" onclick="location.href='ausbildung-programs.html'" style="cursor:pointer">
+        <div class="prog-img">
+          <img src="https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Business Administration" loading="lazy" />
+          <span class="prog-code">A8</span>
+        </div>
+        <div class="prog-body">
+          <h3 class="prog-title">Business Administration</h3>
+          <p class="prog-sub">Office Mgmt &nbsp;·&nbsp; Corporate Ops &nbsp;·&nbsp; Client Services</p>
+          <div class="prog-meta">
+            <div class="prog-level"><span>Min Level</span><span>B1</span></div>
+            <div class="prog-level"><span>Recommended</span><span>B1</span></div>
+            <div class="prog-skills"><span class="skill-tag">Kaufmann</span><span class="skill-tag">Admin</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="prog-card hidden-card" role="listitem" tabindex="0" aria-label="Kfz Mechatroniker" onclick="location.href='ausbildung-programs.html'" style="cursor:pointer">
+        <div class="prog-img">
+          <img src="https://images.pexels.com/photos/4489702/pexels-photo-4489702.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Kfz Mechatroniker" loading="lazy" />
+          <span class="prog-code">A9</span>
+        </div>
+        <div class="prog-body">
+          <h3 class="prog-title">Kfz-Mechatroniker</h3>
+          <p class="prog-sub">Automotive Tech &nbsp;·&nbsp; Diagnostics &nbsp;·&nbsp; Vehicle Systems</p>
+          <div class="prog-meta">
+            <div class="prog-level"><span>Min Level</span><span>B1</span></div>
+            <div class="prog-level"><span>Recommended</span><span>B1</span></div>
+            <div class="prog-skills"><span class="skill-tag">Automotive</span><span class="skill-tag">Mechanics</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="prog-card hidden-card" role="listitem" tabindex="0" aria-label="Chef / Koch" onclick="location.href='ausbildung-programs.html'" style="cursor:pointer">
+        <div class="prog-img">
+          <img src="https://images.pexels.com/photos/3814446/pexels-photo-3814446.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Chef Koch" loading="lazy" />
+          <span class="prog-code">A10</span>
+        </div>
+        <div class="prog-body">
+          <h3 class="prog-title">Chef / Koch</h3>
+          <p class="prog-sub">Culinary Arts &nbsp;·&nbsp; Restaurant Ops &nbsp;·&nbsp; Fine Dining</p>
+          <div class="prog-meta">
+            <div class="prog-level"><span>Min Level</span><span>A2 (Entry)</span></div>
+            <div class="prog-level"><span>Recommended</span><span>B1</span></div>
+            <div class="prog-skills"><span class="skill-tag">Culinary</span><span class="skill-tag">Food Tech</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="prog-card hidden-card" role="listitem" tabindex="0" aria-label="Physiotherapist" onclick="location.href='ausbildung-programs.html'" style="cursor:pointer">
+        <div class="prog-img">
+          <img src="https://images.pexels.com/photos/3758051/pexels-photo-3758051.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Physiotherapist" loading="lazy" />
+          <span class="prog-code">A11</span>
+        </div>
+        <div class="prog-body">
+          <h3 class="prog-title">Physiotherapist</h3>
+          <p class="prog-sub">Rehabilitation &nbsp;·&nbsp; Exercise Therapy &nbsp;·&nbsp; Patient Recovery</p>
+          <div class="prog-meta">
+            <div class="prog-level"><span>Min Level</span><span>B2</span></div>
+            <div class="prog-level"><span>Recommended</span><span>B2</span></div>
+            <div class="prog-skills"><span class="skill-tag">Therapy</span><span class="skill-tag">Healthcare</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="prog-card hidden-card" role="listitem" tabindex="0" aria-label="Electrician" onclick="location.href='ausbildung-programs.html'" style="cursor:pointer">
+        <div class="prog-img">
+          <img src="https://images.pexels.com/photos/257736/pexels-photo-257736.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Electrician Ausbildung" loading="lazy" />
+          <span class="prog-code">A12</span>
+        </div>
+        <div class="prog-body">
+          <h3 class="prog-title">Electrician (Elektroniker)</h3>
+          <p class="prog-sub">Electrical Systems &nbsp;·&nbsp; Energy Tech &nbsp;·&nbsp; Installation</p>
+          <div class="prog-meta">
+            <div class="prog-level"><span>Min Level</span><span>B1</span></div>
+            <div class="prog-level"><span>Recommended</span><span>B1</span></div>
+            <div class="prog-skills"><span class="skill-tag">Electrical</span><span class="skill-tag">Energy</span></div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════
+     FEATURED AUSBILDUNG EMPLOYERS
+════════════════════════════════════════════════════ -->
+<section class="employers section-pad" id="employers" aria-labelledby="employers-h2">
+  <div class="container">
+
+    <div class="employers-header">
+      <p class="section-eyebrow">Partner Companies</p>
+      <h2 class="section-h2" id="employers-h2">Featured Ausbildung Employers.</h2>
+      <p class="employers-tagline">Top German companies actively recruiting international trainees through C360-verified Ausbildung pathways.</p>
+    </div>
+
+    <div class="employer-grid">
+
+      <!-- 1 — Atruvia AG -->
+      <article class="employer-card" aria-label="Atruvia AG employer listing">
+        <div class="employer-logo-wrap">
+          <img src="https://uno-production.imgix.net/companies/logos/1095040/original_1666703223.png?auto=format&w=280&q=80" alt="Atruvia AG logo" loading="lazy">
+        </div>
+        <h3 class="employer-name">Atruvia AG</h3>
+        <span class="employer-sector">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><circle cx="5" cy="5" r="4" stroke="currentColor" stroke-width="1.5"/></svg>
+          IT &amp; Finance
+        </span>
+        <div class="employer-meta">
+          <div class="employer-meta-row">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            Münster &amp; Karlsruhe
+          </div>
+          <div class="employer-meta-row">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-4 0v2M8 7V5a2 2 0 0 0-4 0v2"/></svg>
+            Salary: <strong>€1,243 – €1,551 / mo</strong>
+          </div>
+        </div>
+        <div class="employer-footer">
+          <span class="positions-pill"><span class="positions-dot"></span>8 open roles</span>
+          <a href="https://www.azubi.de" target="_blank" rel="noopener" class="employer-cta">
+            View Positions
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- 2 — Deutsche Bank -->
+      <article class="employer-card" aria-label="Deutsche Bank employer listing">
+        <div class="employer-logo-wrap">
+          <img src="https://uno-production.imgix.net/accounts/logos/38/original_1547035922.svg?auto=format&w=280&q=80" alt="Deutsche Bank logo" loading="lazy">
+        </div>
+        <h3 class="employer-name">Deutsche Bank</h3>
+        <span class="employer-sector">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><circle cx="5" cy="5" r="4" stroke="currentColor" stroke-width="1.5"/></svg>
+          IT &amp; Banking
+        </span>
+        <div class="employer-meta">
+          <div class="employer-meta-row">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            Frankfurt am Main
+          </div>
+          <div class="employer-meta-row">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-4 0v2M8 7V5a2 2 0 0 0-4 0v2"/></svg>
+            Salary: <strong>€1,470 – €1,640 / mo</strong>
+          </div>
+        </div>
+        <div class="employer-footer">
+          <span class="positions-pill"><span class="positions-dot"></span>5 open roles</span>
+          <a href="https://www.azubi.de" target="_blank" rel="noopener" class="employer-cta">
+            View Positions
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- 3 — HDI Group -->
+      <article class="employer-card" aria-label="HDI Group employer listing">
+        <div class="employer-logo-wrap">
+          <img src="https://uno-production.imgix.net/companies/logos/1287419/original_1777377788.jpg?auto=format&w=280&q=80" alt="HDI Group logo" loading="lazy">
+        </div>
+        <h3 class="employer-name">HDI Group</h3>
+        <span class="employer-sector">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><circle cx="5" cy="5" r="4" stroke="currentColor" stroke-width="1.5"/></svg>
+          IT &amp; Insurance
+        </span>
+        <div class="employer-meta">
+          <div class="employer-meta-row">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            Hannover
+          </div>
+          <div class="employer-meta-row">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-4 0v2M8 7V5a2 2 0 0 0-4 0v2"/></svg>
+            Salary: <strong>€2,200 – €2,400 / mo</strong>
+          </div>
+        </div>
+        <div class="employer-footer">
+          <span class="positions-pill"><span class="positions-dot"></span>6 open roles</span>
+          <a href="https://www.azubi.de" target="_blank" rel="noopener" class="employer-cta">
+            View Positions
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- 4 — SIGNAL IDUNA -->
+      <article class="employer-card" aria-label="SIGNAL IDUNA employer listing">
+        <div class="employer-logo-wrap">
+          <img src="https://uno-production.imgix.net/accounts/logos/289823/original_1563957734.jpeg?auto=format&w=280&q=80" alt="SIGNAL IDUNA logo" loading="lazy">
+        </div>
+        <h3 class="employer-name">SIGNAL IDUNA</h3>
+        <span class="employer-sector">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><circle cx="5" cy="5" r="4" stroke="currentColor" stroke-width="1.5"/></svg>
+          IT &amp; Insurance
+        </span>
+        <div class="employer-meta">
+          <div class="employer-meta-row">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            Dortmund
+          </div>
+          <div class="employer-meta-row">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-4 0v2M8 7V5a2 2 0 0 0-4 0v2"/></svg>
+            Salary: <strong>€1,355 – €1,520 / mo</strong>
+          </div>
+        </div>
+        <div class="employer-footer">
+          <span class="positions-pill"><span class="positions-dot"></span>4 open roles</span>
+          <a href="https://www.azubi.de" target="_blank" rel="noopener" class="employer-cta">
+            View Positions
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- 5 — ROHDE & SCHWARZ -->
+      <article class="employer-card hidden-employer" aria-label="ROHDE & SCHWARZ employer listing">
+        <div class="employer-logo-wrap">
+          <img src="https://uno-production.imgix.net/companies/logos/1341821/original_1666704623.PNG?auto=format&w=280&q=80" alt="ROHDE & SCHWARZ logo" loading="lazy">
+        </div>
+        <h3 class="employer-name">Rohde &amp; Schwarz</h3>
+        <span class="employer-sector">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><circle cx="5" cy="5" r="4" stroke="currentColor" stroke-width="1.5"/></svg>
+          IT &amp; Engineering
+        </span>
+        <div class="employer-meta">
+          <div class="employer-meta-row">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            München &amp; Stuttgart
+          </div>
+          <div class="employer-meta-row">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-4 0v2M8 7V5a2 2 0 0 0-4 0v2"/></svg>
+            Salary: <strong>€1,130 – €1,497 / mo</strong>
+          </div>
+        </div>
+        <div class="employer-footer">
+          <span class="positions-pill"><span class="positions-dot"></span>7 open roles</span>
+          <a href="https://www.azubi.de" target="_blank" rel="noopener" class="employer-cta">
+            View Positions
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- 6 — Schwarz Digits -->
+      <article class="employer-card hidden-employer" aria-label="Schwarz Digits employer listing">
+        <div class="employer-logo-wrap">
+          <img src="https://uno-production.imgix.net/accounts/logos/539395/original_1732623324.png?auto=format&w=280&q=80" alt="Schwarz Digits logo" loading="lazy">
+        </div>
+        <h3 class="employer-name">Schwarz Digits</h3>
+        <span class="employer-sector">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><circle cx="5" cy="5" r="4" stroke="currentColor" stroke-width="1.5"/></svg>
+          IT &amp; Digital
+        </span>
+        <div class="employer-meta">
+          <div class="employer-meta-row">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            Neckarsulm
+          </div>
+          <div class="employer-meta-row">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-4 0v2M8 7V5a2 2 0 0 0-4 0v2"/></svg>
+            Competitive EU trainee salary
+          </div>
+        </div>
+        <div class="employer-footer">
+          <span class="positions-pill"><span class="positions-dot"></span>3 open roles</span>
+          <a href="https://www.azubi.de" target="_blank" rel="noopener" class="employer-cta">
+            View Positions
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- 7 — Core-Backbone GmbH -->
+      <article class="employer-card hidden-employer" aria-label="Core-Backbone GmbH employer listing">
+        <div class="employer-logo-wrap">
+          <img src="https://uno-production.imgix.net/companies/logos/1470717/original_1680188280.png?auto=format&w=280&q=80" alt="Core-Backbone GmbH logo" loading="lazy">
+        </div>
+        <h3 class="employer-name">Core-Backbone GmbH</h3>
+        <span class="employer-sector">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><circle cx="5" cy="5" r="4" stroke="currentColor" stroke-width="1.5"/></svg>
+          IT &amp; Networks
+        </span>
+        <div class="employer-meta">
+          <div class="employer-meta-row">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            Nürnberg
+          </div>
+          <div class="employer-meta-row">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-4 0v2M8 7V5a2 2 0 0 0-4 0v2"/></svg>
+            Salary: <strong>€1,200 – €1,600 / mo</strong>
+          </div>
+        </div>
+        <div class="employer-footer">
+          <span class="positions-pill"><span class="positions-dot"></span>2 open roles</span>
+          <a href="https://www.azubi.de" target="_blank" rel="noopener" class="employer-cta">
+            View Positions
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- 8 — Südwestrundfunk (SWR) -->
+      <article class="employer-card hidden-employer" aria-label="Südwestrundfunk employer listing">
+        <div class="employer-logo-wrap">
+          <img src="https://uno-production.imgix.net/companies/logos/1079705/original_1695134048.jpg?auto=format&w=280&q=80" alt="Südwestrundfunk logo" loading="lazy">
+        </div>
+        <h3 class="employer-name">Südwestrundfunk (SWR)</h3>
+        <span class="employer-sector">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><circle cx="5" cy="5" r="4" stroke="currentColor" stroke-width="1.5"/></svg>
+          IT &amp; Media
+        </span>
+        <div class="employer-meta">
+          <div class="employer-meta-row">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            Baden-Baden
+          </div>
+          <div class="employer-meta-row">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-4 0v2M8 7V5a2 2 0 0 0-4 0v2"/></svg>
+            Salary: <strong>€1,307 – €1,428 / mo</strong>
+          </div>
+        </div>
+        <div class="employer-footer">
+          <span class="positions-pill"><span class="positions-dot"></span>3 open roles</span>
+          <a href="https://www.azubi.de" target="_blank" rel="noopener" class="employer-cta">
+            View Positions
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- 9 — Amazon -->
+      <article class="employer-card hidden-employer" aria-label="Amazon employer listing">
+        <div class="employer-logo-wrap">
+          <img src="https://uno-production.imgix.net/companies/logos/1366517/original_1740567720.jpg?auto=format&w=280&q=80" alt="Amazon logo" loading="lazy">
+        </div>
+        <h3 class="employer-name">Amazon</h3>
+        <span class="employer-sector">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><circle cx="5" cy="5" r="4" stroke="currentColor" stroke-width="1.5"/></svg>
+          IT &amp; Logistics
+        </span>
+        <div class="employer-meta">
+          <div class="employer-meta-row">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            Gattendorf, Bavaria
+          </div>
+          <div class="employer-meta-row">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-4 0v2M8 7V5a2 2 0 0 0-4 0v2"/></svg>
+            Competitive EU trainee salary
+          </div>
+        </div>
+        <div class="employer-footer">
+          <span class="positions-pill"><span class="positions-dot"></span>5 open roles</span>
+          <a href="https://www.azubi.de" target="_blank" rel="noopener" class="employer-cta">
+            View Positions
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="employers-bottom">
+      <button id="view-more-employers-btn" class="btn-view-all" onclick="toggleAllEmployers()" aria-expanded="false">
+        View All Employers
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="transition:transform .25s"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════
+     ABOUT — 2-col real photos
+════════════════════════════════════════════════════ -->
+<section class="about section-pad" id="about-cards" aria-labelledby="about-h2">
+  <div class="container">
+    <div class="about-header">
+      <p class="section-eyebrow">The Foundation</p>
+      <h2 class="section-h2" id="about-h2">Career360 Academy — Core Strengths.</h2>
+      <p class="section-body">
+        From A1 to C1 German training, career-specific Ausbildung support, and a
+        network spanning 30+ universities and 50+ employers across Germany.
+      </p>
+    </div>
+    <div class="about-grid">
+      <div class="about-card">
+        <div class="about-card-img">
+          <img src="./images/hero-banner.jpg" alt="Career360 Legacy & Vision" loading="lazy" />
+        </div>
+        <div class="about-card-body">
+          <div class="about-card-tag">Legacy &amp; Vision</div>
+          <h3 class="about-card-title">Founded to make Germany careers accessible.</h3>
+          <p class="about-card-text">Career360 Academy has guided 500+ learners toward German proficiency and international success. Our vision is to become India's most trusted Germany career partner.</p>
+        </div>
+      </div>
+      <div class="about-card">
+        <div class="about-card-img">
+          <img src="https://career360aca.vercel.app/static/media/Ausbildung%20student-.8c820bd1780c53eddd7d.webp" alt="German Training" loading="lazy" />
+        </div>
+        <div class="about-card-body">
+          <div class="about-card-tag">German Training</div>
+          <h3 class="about-card-title">A1 to C1. Expert-led. Sector-specific.</h3>
+          <p class="about-card-text">Structured courses, exam preparation for Goethe &amp; TELC, and job-specific modules for healthcare and vocational roles. Learn with native-level experts and interactive methods.</p>
+        </div>
+      </div>
+      <div class="about-card">
+        <div class="about-card-img">
+          <img src="https://career360aca.vercel.app/static/media/Nurses%20Prelimanary%20interview.2c6b61c3f87aa4b6af96.jpg" alt="Ausbildung & Healthcare" loading="lazy" />
+        </div>
+        <div class="about-card-body">
+          <div class="about-card-tag">Ausbildung &amp; Healthcare</div>
+          <h3 class="about-card-title">Profile matching to visa. End to end.</h3>
+          <p class="about-card-text">Complete assistance for Germany's dual vocational training system. From profile matching to interview prep and visa guidance — nursing, IT, hospitality, and more.</p>
+        </div>
+      </div>
+      <div class="about-card">
+        <div class="about-card-img">
+          <img src="https://career360aca.vercel.app/static/media/Nurses%20with%20Trainer.42d7aedc5699a2978671.jpg" alt="Study in Germany" loading="lazy" />
+        </div>
+        <div class="about-card-body">
+          <div class="about-card-tag">Worldwide Network</div>
+          <h3 class="about-card-title">Study in Germany. Tuition-free.</h3>
+          <p class="about-card-text">We help with university selection, APS, visa, and accommodation. Our network spans 30+ German partner universities and 50+ Ausbildung employers across Germany.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="guarantee section-pad" id="guarantee" aria-labelledby="guar-h2" style="display:none">
+  <div class="container">
+    <div class="guar-header">
+      <p class="section-eyebrow">Our Commitment</p>
+      <h2 class="section-h2" id="guar-h2">How We Guarantee<br />100% Success.</h2>
+      <p class="section-body">Our methodology eliminates the risk of rejection by synchronising German legal requirements with your professional profile.</p>
+      <div style="margin-top:20px;">
+        <a href="#stories" class="btn-amber">View Success Stories</a>
+      </div>
+    </div>
+
+    <div class="guar-grid">
+      <div class="guar-item">
+        <div class="guar-num">01</div>
+        <h3 class="guar-title">Verified Employer Network</h3>
+        <p class="guar-text">We partner directly with German enterprises ensuring every placement is backed by a legal contract.</p>
+      </div>
+      <div class="guar-item">
+        <div class="guar-num">02</div>
+        <h3 class="guar-title">End-to-End Visa Mastery</h3>
+        <p class="guar-text">Our legal experts handle every document, from recognition of degrees to the final consulate interview.</p>
+      </div>
+      <div class="guar-item">
+        <div class="guar-num">03</div>
+        <h3 class="guar-title">Precision Language Training</h3>
+        <p class="guar-text">Tailored German courses focused on your specific sector — ensuring you pass B1/B2 exams on the first attempt.</p>
+      </div>
+      <div class="guar-item">
+        <div class="guar-num">04</div>
+        <h3 class="guar-title">Post-Landing Support</h3>
+        <p class="guar-text">Our success is defined by your settlement. We assist with housing, registration, and health insurance in Germany.</p>
+      </div>
+    </div>
+
+    <div class="guar-policy" style="margin-top:24px;" role="note">
+      <span class="guar-policy-icon" aria-hidden="true">🛡️</span>
+      <div>
+        <div class="guar-policy-title">Risk-Free Transition Policy</div>
+        <div class="guar-policy-text">Legal Protection &amp; Placement Assurance Included — if your placement does not proceed, we rematched at no additional cost.</div>
+      </div>
+      <a href="#eligibility" class="btn-amber" style="margin-left:auto; flex-shrink:0;">Start Application</a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════
+     PROCESS
+════════════════════════════════════════════════════ -->
+<section class="process section-pad" id="process" aria-labelledby="proc-h2">
+  <div class="container">
+
+    <div class="process-header">
+      <p class="process-eyebrow">Your Journey</p>
+      <h2 class="process-h2" id="proc-h2">From India to Germany<br>in 5 steps.</h2>
+    </div>
+
+    <div class="process-timeline" role="list">
+      <div class="proc-step" role="listitem">
+        <div class="proc-num" aria-hidden="true">1</div>
+        <h3 class="proc-title">Apply Online</h3>
+        <p class="proc-desc">Submit your profile. Our counsellors assess your eligibility within 48 hours.</p>
+      </div>
+      <div class="proc-step" role="listitem">
+        <div class="proc-num" aria-hidden="true">2</div>
+        <h3 class="proc-title">Language Training</h3>
+        <p class="proc-desc">Online German language course from A1 to B1 / B2 level with our certified trainers.</p>
+      </div>
+      <div class="proc-step" role="listitem">
+        <div class="proc-num" aria-hidden="true">3</div>
+        <h3 class="proc-title">Employer Match</h3>
+        <p class="proc-desc">We match you with 3–5 vetted German employers in your chosen field.</p>
+      </div>
+      <div class="proc-step" role="listitem">
+        <div class="proc-num" aria-hidden="true">4</div>
+        <h3 class="proc-title">Visa Processing</h3>
+        <p class="proc-desc">Full visa documentation support. Ausbildung visa (§16a AufenthG) processed end-to-end.</p>
+      </div>
+      <div class="proc-step" role="listitem">
+        <div class="proc-num" aria-hidden="true">5</div>
+        <h3 class="proc-title">Land in Germany</h3>
+        <p class="proc-desc">Arrival support, accommodation assistance, and a dedicated mentor for year one.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════
+     SUCCESS STORIES
+════════════════════════════════════════════════════ -->
+<section class="stories section-pad" id="stories" aria-labelledby="story-h2">
+  <div class="container">
+    <div class="stories-header">
+      <p class="section-eyebrow">Real Results. Real Dreams.</p>
+      <h2 class="section-h2" id="story-h2">Our Success Stories.</h2>
+      <p class="section-body">From German learners to Germany achievers.</p>
+    </div>
+
+    <!-- Featured testimonial — smaller image (40/60 split) -->
+    <div class="story-featured" style="margin-bottom:40px;">
+      <!-- Image — reduced width -->
+      <div class="story-img" style="max-width:340px; min-height:280px; flex-shrink:0;">
+        <img src="https://career360aca.vercel.app/static/media/Rectangle%201334.15d087e71d538d9d3145.webp" alt="Priya Sharma — Nursing, Berlin" loading="lazy" style="width:100%;height:100%;object-fit:cover;" />
+      </div>
+      <div class="story-body">
+        <div class="story-tag">Ausbildung Candidate — Nursing, Berlin</div>
+        <blockquote class="story-quote">
+          Career360 Academy changed my life. Their German training was so practical that I cleared my B2 exam in just 6 months and got a nursing Ausbildung position in Berlin.
+        </blockquote>
+        <div class="story-person">
+          <img class="story-avatar" src="https://career360aca.vercel.app/static/media/Rectangle%201334.15d087e71d538d9d3145.webp" alt="Priya Sharma" loading="lazy" />
+          <div>
+            <div class="story-name">Priya Sharma</div>
+            <div class="story-role">Ausbildung Candidate — Nursing, Berlin 🇩🇪</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:28px;margin-top:24px;padding-top:20px;border-top:1px solid var(--grey-200);">
+          <div>
+            <div style="font-family:var(--f-head);font-size:18px;font-weight:800;color:var(--navy);letter-spacing:-.03em;">6 Months</div>
+            <div style="font-size:10.5px;color:var(--navy-mid);text-transform:uppercase;letter-spacing:.07em;margin-top:2px;">B2 Achieved</div>
+          </div>
+          <div>
+            <div style="font-family:var(--f-head);font-size:18px;font-weight:800;color:var(--amber-deep);letter-spacing:-.03em;">€1,100<span style="font-size:12px;color:var(--navy-mid);font-weight:500;">/mo</span></div>
+            <div style="font-size:10.5px;color:var(--navy-mid);text-transform:uppercase;letter-spacing:.07em;margin-top:2px;">Training Allowance</div>
+          </div>
+          <div>
+            <div style="font-family:var(--f-head);font-size:18px;font-weight:800;color:var(--navy);letter-spacing:-.03em;">92%</div>
+            <div style="font-size:10.5px;color:var(--navy-mid);text-transform:uppercase;letter-spacing:.07em;margin-top:2px;">Success Rate</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- All 12 student success photos — static showcase grid -->
+    <div class="student-grid" aria-label="Student success stories">
+
+      <div class="student-tile">
+        <img src="https://career360aca.vercel.app/static/media/Rectangle%201334.15d087e71d538d9d3145.webp" alt="Priya Sharma" loading="lazy"/>
+        <div class="student-tile-overlay"><div class="student-tile-name">Priya Sharma</div><div class="student-tile-role">Nursing · Berlin 🇩🇪</div></div>
+      </div>
+
+      <div class="student-tile">
+        <img src="https://career360aca.vercel.app/static/media/Rectangle%201335.40542edb6f7a28662d3b.webp" alt="Arjun Mehta" loading="lazy"/>
+        <div class="student-tile-overlay"><div class="student-tile-name">Arjun Mehta</div><div class="student-tile-role">Healthcare · Munich 🇩🇪</div></div>
+      </div>
+
+      <div class="student-tile">
+        <img src="https://career360aca.vercel.app/static/media/Rectangle%201336.129a966358b3d96ab8b7.webp" alt="Neha Verma" loading="lazy"/>
+        <div class="student-tile-overlay"><div class="student-tile-name">Neha Verma</div><div class="student-tile-role">Masters · TU Berlin 🇩🇪</div></div>
+      </div>
+
+      <div class="student-tile">
+        <img src="https://career360aca.vercel.app/static/media/Rectangle%201337.69ad14e873c7a43bf881.webp" alt="Rahul Singh" loading="lazy"/>
+        <div class="student-tile-overlay"><div class="student-tile-name">Rahul Singh</div><div class="student-tile-role">IT Ausbildung · Frankfurt 🇩🇪</div></div>
+      </div>
+
+      <div class="student-tile">
+        <img src="https://career360aca.vercel.app/static/media/Rectangle%201338.7dad2f1b065addd6054b.webp" alt="Anjali Rao" loading="lazy"/>
+        <div class="student-tile-overlay"><div class="student-tile-name">Anjali Rao</div><div class="student-tile-role">Logistics · Hamburg 🇩🇪</div></div>
+      </div>
+
+      <div class="student-tile">
+        <img src="https://career360aca.vercel.app/static/media/Rectangle%201339.a990ba416230d7587ed5.webp" alt="Kiran Patel" loading="lazy"/>
+        <div class="student-tile-overlay"><div class="student-tile-name">Kiran Patel</div><div class="student-tile-role">Mechatronics · Stuttgart 🇩🇪</div></div>
+      </div>
+
+      <div class="student-tile">
+        <img src="https://career360aca.vercel.app/static/media/Rectangle%201340.db771718efe456041caf.webp" alt="Deepa Nair" loading="lazy"/>
+        <div class="student-tile-overlay"><div class="student-tile-name">Deepa Nair</div><div class="student-tile-role">Hotel Specialist · Cologne 🇩🇪</div></div>
+      </div>
+
+      <div class="student-tile">
+        <img src="https://career360aca.vercel.app/static/media/Rectangle%201341.c7271eb55abb670b85cd.webp" alt="Suresh Kumar" loading="lazy"/>
+        <div class="student-tile-overlay"><div class="student-tile-name">Suresh Kumar</div><div class="student-tile-role">Business Admin · Düsseldorf 🇩🇪</div></div>
+      </div>
+
+      <div class="student-tile">
+        <img src="https://career360aca.vercel.app/static/media/Rectangle%201357.ac6cb8bb0df20bc93da2.webp" alt="Meera Krishnan" loading="lazy"/>
+        <div class="student-tile-overlay"><div class="student-tile-name">Meera Krishnan</div><div class="student-tile-role">Dental Assistant · Hamburg 🇩🇪</div></div>
+      </div>
+
+      <div class="student-tile">
+        <img src="https://career360aca.vercel.app/static/media/Rectangle%201358.ddd2e640daea85d00a70.webp" alt="Vikram Sharma" loading="lazy"/>
+        <div class="student-tile-overlay"><div class="student-tile-name">Vikram Sharma</div><div class="student-tile-role">Kfz-Mechatroniker · Munich 🇩🇪</div></div>
+      </div>
+
+      <div class="student-tile">
+        <img src="https://career360aca.vercel.app/static/media/Rectangle%201360.f3d0e77f648a2bcb8a00.webp" alt="Pooja Iyer" loading="lazy"/>
+        <div class="student-tile-overlay"><div class="student-tile-name">Pooja Iyer</div><div class="student-tile-role">Physiotherapy · Düsseldorf 🇩🇪</div></div>
+      </div>
+
+      <div class="student-tile">
+        <img src="https://career360aca.vercel.app/static/media/Rectangle%201361.f966ae209eae09bc8b5e.webp" alt="Sanjay Reddy" loading="lazy"/>
+        <div class="student-tile-overlay"><div class="student-tile-name">Sanjay Reddy</div><div class="student-tile-role">Electrician · Stuttgart 🇩🇪</div></div>
+      </div>
+
+      <div class="student-tile">
+        <img src="https://career360aca.vercel.app/static/media/Rectangle%201362.9e503380273ace176bd1.webp" alt="Kavya Menon" loading="lazy"/>
+        <div class="student-tile-overlay"><div class="student-tile-name">Kavya Menon</div><div class="student-tile-role">Nursing · Hannover 🇩🇪</div></div>
+      </div>
+
+      <div class="student-tile">
+        <img src="https://career360aca.vercel.app/static/media/Rectangle%201363.639c598c9b5e87fa9c9c.webp" alt="Rohit Gupta" loading="lazy"/>
+        <div class="student-tile-overlay"><div class="student-tile-name">Rohit Gupta</div><div class="student-tile-role">IT Ausbildung · Berlin 🇩🇪</div></div>
+      </div>
+
+      <div class="student-tile">
+        <img src="https://career360aca.vercel.app/static/media/Rectangle%201364.4cb13e1949135195f992.webp" alt="Sneha Pillai" loading="lazy"/>
+        <div class="student-tile-overlay"><div class="student-tile-name">Sneha Pillai</div><div class="student-tile-role">Healthcare · Cologne 🇩🇪</div></div>
+      </div>
+
+      <div class="student-tile">
+        <img src="https://career360aca.vercel.app/static/media/Rectangle%201365.884e4625cbfd90ff96aa.webp" alt="Aditya Kumar" loading="lazy"/>
+        <div class="student-tile-overlay"><div class="student-tile-name">Aditya Kumar</div><div class="student-tile-role">Mechatronics · Munich 🇩🇪</div></div>
+      </div>
+
+      <div class="student-tile">
+        <img src="https://career360aca.vercel.app/static/media/Rectangle%201366.5d2e87718679196b0c12.webp" alt="Divya Nambiar" loading="lazy"/>
+        <div class="student-tile-overlay"><div class="student-tile-name">Divya Nambiar</div><div class="student-tile-role">Hotel Specialist · Frankfurt 🇩🇪</div></div>
+      </div>
+
+      <div class="student-tile">
+        <img src="https://career360aca.vercel.app/static/media/Rectangle%201367.bb50258c4be75d55f428.webp" alt="Manoj Tiwari" loading="lazy"/>
+        <div class="student-tile-overlay"><div class="student-tile-name">Manoj Tiwari</div><div class="student-tile-role">Logistics · Hamburg 🇩🇪</div></div>
+      </div>
+
+      <div class="student-tile">
+        <img src="https://career360aca.vercel.app/static/media/Rectangle%201368.94f50c34c00be0446f36.webp" alt="Ritu Sharma" loading="lazy"/>
+        <div class="student-tile-overlay"><div class="student-tile-name">Ritu Sharma</div><div class="student-tile-role">Dental Assistant · Düsseldorf 🇩🇪</div></div>
+      </div>
+
+      <div class="student-tile">
+        <img src="https://career360aca.vercel.app/static/media/Rectangle%201369.38b068cf3815c81a895b.webp" alt="Sunil Varma" loading="lazy"/>
+        <div class="student-tile-overlay"><div class="student-tile-name">Sunil Varma</div><div class="student-tile-role">Business Admin · Stuttgart 🇩🇪</div></div>
+      </div>
+
+      <div class="student-tile">
+        <img src="https://career360aca.vercel.app/static/media/Rectangle%201370.be9cb34368415c5c235f.webp" alt="Ananya Bose" loading="lazy"/>
+        <div class="student-tile-overlay"><div class="student-tile-name">Ananya Bose</div><div class="student-tile-role">Physiotherapy · Munich 🇩🇪</div></div>
+      </div>
+
+      <div class="student-tile">
+        <img src="https://career360aca.vercel.app/static/media/Rectangle%201371.fe70a904b48887ba0c7b.webp" alt="Karthik Rao" loading="lazy"/>
+        <div class="student-tile-overlay"><div class="student-tile-name">Karthik Rao</div><div class="student-tile-role">Kfz-Mechatroniker · Berlin 🇩🇪</div></div>
+      </div>
+
+      <div class="student-tile">
+        <img src="https://career360aca.vercel.app/static/media/Rectangle%201372.c22c0b80dad5ad334f49.webp" alt="Preethi Sundar" loading="lazy"/>
+        <div class="student-tile-overlay"><div class="student-tile-name">Preethi Sundar</div><div class="student-tile-role">Nursing · Bremen 🇩🇪</div></div>
+      </div>
+
+      <div class="student-tile">
+        <img src="https://career360aca.vercel.app/static/media/Rectangle%201373.8f24a065c25605ca06b9.webp" alt="Arun Nair" loading="lazy"/>
+        <div class="student-tile-overlay"><div class="student-tile-name">Arun Nair</div><div class="student-tile-role">IT System Integrator · Leipzig 🇩🇪</div></div>
+      </div>
+
+      <div class="student-tile">
+        <img src="https://career360aca.vercel.app/static/media/Rectangle%201374.073f2aa75c62b4cb0d51.webp" alt="Bhavya Joshi" loading="lazy"/>
+        <div class="student-tile-overlay"><div class="student-tile-name">Bhavya Joshi</div><div class="student-tile-role">Healthcare · Nuremberg 🇩🇪</div></div>
+      </div>
+
+      <div class="student-tile">
+        <img src="https://career360aca.vercel.app/static/media/Rectangle%201375.b649f3ab996e37881c09.webp" alt="Nikhil Das" loading="lazy"/>
+        <div class="student-tile-overlay"><div class="student-tile-name">Nikhil Das</div><div class="student-tile-role">Logistics · Dortmund 🇩🇪</div></div>
+      </div>
+
+      <div class="student-tile">
+        <img src="https://career360aca.vercel.app/static/media/Rectangle%2034624577.7e5614171d782967bdfd.webp" alt="Ishaan Kapoor" loading="lazy"/>
+        <div class="student-tile-overlay"><div class="student-tile-name">Ishaan Kapoor</div><div class="student-tile-role">Mechatronics · Dresden 🇩🇪</div></div>
+      </div>
+
+      <div class="student-tile">
+        <img src="https://career360aca.vercel.app/static/media/Rectangle%2034624586.8258754060be6166dd8a.webp" alt="Meghna Iyer" loading="lazy"/>
+        <div class="student-tile-overlay"><div class="student-tile-name">Meghna Iyer</div><div class="student-tile-role">Hotel Specialist · Cologne 🇩🇪</div></div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════
+     EVENT GALLERY
+════════════════════════════════════════════════════ -->
+<section class="evt-gallery" id="events" aria-label="Events and community gallery">
+  <div class="evt-gallery-inner">
+
+    <!-- Top: two images + register panel -->
+    <div class="evt-top">
+
+      <!-- Left: group photo -->
+      <div class="evt-img-main">
+        <img src="./images/event-group.jpg" alt="Career360 Academy student seminar — group photo with faculty and German partners" loading="lazy">
+      </div>
+
+      <!-- Centre: MAAS event photo -->
+      <div class="evt-img-secondary">
+        <img src="./images/event-maas.jpg" alt="MAAS Study Abroad event — Career360 team with German representatives" loading="lazy">
+      </div>
+
+      <!-- Right: Register CTA panel -->
+      <div class="evt-register-panel" role="button" tabindex="0" aria-label="Register for upcoming event" onclick="document.getElementById('eligibility').scrollIntoView({behavior:'smooth'})">
+        <div class="evt-register-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#171717" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>
+        </div>
+        <p class="evt-register-label">
+          <span>Upcoming</span>
+          Register for Event
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════
+     ELIGIBILITY + LEAD FORM
+════════════════════════════════════════════════════ -->
+<section class="eligibility section-pad" id="eligibility" aria-labelledby="elig-h2">
+  <div class="container">
+    <div style="margin-bottom:48px;">
+      <p class="section-eyebrow">Who Can Apply</p>
+      <h2 class="section-h2" id="elig-h2">Check Your Eligibility.</h2>
+    </div>
+    <div class="elig-grid">
+      <div class="elig-list" role="list">
+        <div class="elig-row" role="listitem">
+          <div class="elig-bullet" aria-hidden="true">✓</div>
+          <div class="elig-t"><h4>Age 18–35 Years</h4><p>Ausbildung visa applicants must be between 18 and 35 at the time of visa application.</p></div>
+        </div>
+        <div class="elig-row" role="listitem">
+          <div class="elig-bullet" aria-hidden="true">✓</div>
+          <div class="elig-t"><h4>Minimum 12th Grade / Diploma</h4><p>A recognised school-leaving certificate or higher. No degree required.</p></div>
+        </div>
+        <div class="elig-row" role="listitem">
+          <div class="elig-bullet" aria-hidden="true">✓</div>
+          <div class="elig-t"><h4>German Language B1 / B2</h4><p>We train you from A1 to B2. No prior German knowledge needed to apply.</p></div>
+        </div>
+        <div class="elig-row" role="listitem">
+          <div class="elig-bullet" aria-hidden="true">✓</div>
+          <div class="elig-t"><h4>No Criminal Record</h4><p>Clean police clearance certificate from India required for visa processing.</p></div>
+        </div>
+        <div class="elig-row" role="listitem">
+          <div class="elig-bullet" aria-hidden="true">✓</div>
+          <div class="elig-t"><h4>No IELTS / TOEFL Required</h4><p>Ausbildung is conducted entirely in German. No English proficiency tests needed.</p></div>
+        </div>
+      </div>
+
+      <div class="lead-form" id="free-consultation" role="complementary" aria-label="Free counselling form">
+        <h3 class="lead-title">Get Your Free Consultation</h3>
+        <p class="lead-sub">A Career360 counsellor will assess your profile and suggest the best Ausbildung track within 24 hours.</p>
+        <form id="lead-form-el" novalidate>
+          <input type="text"   class="field" placeholder="Your full name"    required aria-label="Full name"    autocomplete="name" />
+          <input type="tel"    class="field" placeholder="WhatsApp number"   required aria-label="WhatsApp"     autocomplete="tel" />
+          <input type="email"  class="field" placeholder="Email address"     required aria-label="Email"        autocomplete="email" />
+          <select class="field" aria-label="Preferred Ausbildung sector">
+            <option value="" disabled selected>Preferred sector</option>
+            <option>Healthcare / Nursing</option>
+            <option>IT System Integrator</option>
+            <option>Hotel / Hospitality</option>
+            <option>Logistics Technician</option>
+            <option>Mechatronics Tech</option>
+          </select>
+          <button type="submit" class="lead-submit" id="lead-btn">
+            Book Free Session — 100% Free
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3.5L11.5 7 8 10.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <p class="lead-note">🔒 Your data is private. GDPR / DSGVO compliant.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════
+     CTA STRIP
+════════════════════════════════════════════════════ -->
+<section class="cta-strip" aria-label="Final call to action">
+  <div class="container">
+    <div class="cta-card">
+      <div class="cta-left">
+        <span class="cta-eyebrow">Take the Next Step</span>
+        <h2 class="cta-h">Your future in Germany<br>starts with a conversation.</h2>
+        <p class="cta-s">Speak with an Ausbildung counsellor and find out which pathway matches your background and goals.</p>
+      </div>
+      <div class="cta-right">
+        <a href="#eligibility" class="btn-dark-lg">
+          Book free counselling
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="tel:+919999999999" class="cta-call">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 12 19.79 19.79 0 0 1 1.07 3.37 2 2 0 0 1 3.04 1.17h3a2 2 0 0 1 2 1.72c.13.96.35 1.9.66 2.81a2 2 0 0 1-.45 2.11L7.09 8.91a16 16 0 0 0 8 8l1.27-1.27a2 2 0 0 1 2.11-.45c.9.31 1.84.53 2.8.66A2 2 0 0 1 23 17.92z"/></svg>
+          Or call us directly
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════════════ -->
+<footer class="footer" role="contentinfo">
+  <div class="de-stripe" aria-hidden="true"></div>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-grid">
+        <div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:0;">
+            <div class="logo-mark" aria-hidden="true" style="width:32px;height:32px;border-radius:8px;">
+              <svg viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="6.5" stroke="#111827" stroke-width="1.8"/><circle cx="9" cy="9" r="2.2" fill="#111827"/><path d="M9 2.5V4.5M9 13.5V15.5M2.5 9H4.5M13.5 9H15.5" stroke="#111827" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </div>
+            <div>
+              <div class="footer-logo-name">Career360 Academy</div>
+              <div class="footer-logo-sub">Ausbildung Program</div>
+            </div>
+          </div>
+          <p class="footer-desc">India's most trusted Ausbildung gateway. Expert German training, end-to-end placement, and verified pathways to Germany careers.</p>
+          <div class="footer-socials" aria-label="Follow us">
+            <a href="#" class="soc-btn" aria-label="LinkedIn">in</a>
+            <a href="#" class="soc-btn" aria-label="Instagram">ig</a>
+            <a href="#" class="soc-btn" aria-label="YouTube">yt</a>
+            <a href="#" class="soc-btn" aria-label="WhatsApp">wa</a>
+          </div>
+        </div>
+        <div>
+          <h4 class="footer-col-h">Programs</h4>
+          <ul class="footer-links">
+            <li><a href="#">Nurse Ausbildung</a></li>
+            <li><a href="#">IT System Integrator</a></li>
+            <li><a href="#">Hotel Specialist</a></li>
+            <li><a href="#">Logistics Technician</a></li>
+            <li><a href="#">Mechatronics Tech</a></li>
+            <li><a href="#">View All Sectors</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-h">Academy</h4>
+          <ul class="footer-links">
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">German Courses</a></li>
+            <li><a href="#">Learning Modes</a></li>
+            <li><a href="#">Trainers</a></li>
+            <li><a href="#">Exams &amp; Certification</a></li>
+            <li><a href="#">Resources</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-h">Support</h4>
+          <ul class="footer-links">
+            <li><a href="#">Success Stories</a></li>
+            <li><a href="#">Pricing</a></li>
+            <li><a href="#">Student Journey</a></li>
+            <li><a href="#">Visa Guide</a></li>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2025 Career360 Academy. All rights reserved. DSGVO / GDPR Compliant.</p>
+        <nav class="footer-legal" aria-label="Legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Policy</a>
+        </nav>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* Navbar scroll shadow */
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 10);
+  }, { passive: true });
+
+  /* Hamburger */
+  const hamburger = document.getElementById('hamburger');
+  const mobMenu   = document.getElementById('mob-menu');
+  let open = false;
+  hamburger.addEventListener('click', () => {
+    open = !open;
+    mobMenu.classList.toggle('open', open);
+    hamburger.setAttribute('aria-expanded', String(open));
+    mobMenu.setAttribute('aria-hidden',     String(!open));
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+  mobMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    open = false; mobMenu.classList.remove('open');
+    hamburger.setAttribute('aria-expanded', 'false');
+    mobMenu.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }));
+
+  /* View all programs toggle */
+  function toggleAllPrograms() {
+    const btn      = document.getElementById('view-all-btn');
+    const hidden   = document.querySelectorAll('.prog-card.hidden-card');
+    const expanded = btn.classList.toggle('expanded');
+    hidden.forEach((card, i) => {
+      if (expanded) {
+        card.style.animationDelay = (i * 0.06) + 's';
+        card.classList.add('revealed');
+      } else {
+        card.classList.remove('revealed');
+      }
+    });
+    btn.childNodes[0].textContent = expanded ? 'Show Less ' : 'View All Sectors ';
+  }
+
+  function toggleAllEmployers() {
+    const btn      = document.getElementById('view-more-employers-btn');
+    const hidden   = document.querySelectorAll('.employer-card.hidden-employer');
+    const expanded = btn.classList.toggle('expanded');
+    btn.setAttribute('aria-expanded', expanded);
+    hidden.forEach((card, i) => {
+      if (expanded) {
+        card.style.animationDelay = (i * 0.07) + 's';
+        card.classList.add('revealed');
+      } else {
+        card.classList.remove('revealed');
+      }
+    });
+    btn.childNodes[0].textContent = expanded ? 'Show Less ' : 'View All Employers ';
+  }
+
+  /* Lead form */
+  const leadForm = document.getElementById('lead-form-el');
+  const leadBtn  = document.getElementById('lead-btn');
+  if (leadForm) {
+    leadForm.addEventListener('submit', e => {
+      e.preventDefault();
+      leadBtn.disabled = true;
+      leadBtn.innerHTML = '✓ &nbsp;Request received — we\'ll contact you within 24h';
+      leadBtn.style.background = '#16a34a';
+      leadBtn.style.boxShadow  = '0 4px 16px rgba(22,163,74,.28)';
+    });
+  }
+
+  /* Scroll-triggered fade-up for cards */
+  const cards = document.querySelectorAll('.prog-card, .about-card, .guar-item, .proc-step, .story-mini, .elig-row');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) {
+        en.target.style.animation = 'fadeUp .55s ease both';
+        io.unobserve(en.target);
+      }
+    });
+  }, { threshold: 0.10 });
+  cards.forEach(c => io.observe(c));
+</script>
+
+</body>
+</html>
